@@ -1,0 +1,100 @@
+name: Import VastraOS project files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f vastraos-vercel.zip
+          mkdir -p /tmp/vastraos-import
+          unzip -q vastraos-vercel.zip -d /tmp/vastraos-import
+          test -f /tmp/vastraos-import/project123/package.json
+          cp -a /tmp/vastraos-import/project123/. .
+          rm -f .env
+          rm -rf server/data
+          rm -f vastraos-vercel.zip
+
+          cat > .env.example <<'EOF'
+          SUPABASE_URL=
+          SUPABASE_SECRET_KEY=
+          OWNER_EMAIL=
+          OWNER_PASSWORD=
+          EOF
+
+          cat > README.md <<'EOF'
+          # VastraOS — Industrial Textile Intelligence
+
+          VastraOS is a textile-factory management application built with React, Node.js, Express and Supabase. It provides factory operations dashboards for orders, raw materials, production tasks, sales and profit, maintenance, shift reports, payroll, workers and supervisors, and an AI copilot.
+
+          ## Requirements
+
+          - Node.js 20.12 or newer
+          - npm
+          - A Supabase project
+
+          ## Local setup
+
+          1. Install dependencies:
+
+             ```bash
+             npm install
+             ```
+
+          2. Create a local `.env` file using `.env.example` and fill in the Supabase values. Never commit `.env`.
+
+          3. Start the development server:
+
+             ```bash
+             npm run dev
+             ```
+
+          ## Production build
+
+          ```bash
+          npm install
+          npm run build
+          ```
+
+          The frontend build is generated in `dist/`. Vercel configuration is in `vercel.json`.
+
+          ## Deployment environment variables
+
+          Configure the following variables in the Vercel project settings:
+
+          - `SUPABASE_URL`
+          - `SUPABASE_SECRET_KEY`
+          - `OWNER_EMAIL`
+          - `OWNER_PASSWORD`
+
+          Do not put secrets in source code or commit the `.env` file. The application stores its shared state in the Supabase `app_state` table; run the SQL in `supabase.sql` in the Supabase SQL editor before first use.
+
+          ## Notes
+
+          The original archive and local JSON database files are intentionally excluded from this repository. They may contain credentials or application data and should not be published.
+          EOF
+
+      - name: Commit extracted source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Import VastraOS application source"
+          git push
