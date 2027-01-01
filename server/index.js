@@ -8,7 +8,7 @@ import { runGeminiCopilot } from './geminiCopilot.js';
 import { evaluateOrderFeasibility, computeSalesAndProfit, computeMaintenanceStatus } from './automationAgents.js';
 import { evaluatePurchasePrice, computeShadowOwnerInsights } from './shadowOwner.js';
 
-import { signIn, refresh as refreshSession, getUser, createUser, ensureOwner, toUser } from './supabaseAuth.js';
+import { signIn, refresh as refreshSession, getUser, createUser, registerOwner, ensureOwner, toUser } from './supabaseAuth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -45,7 +45,7 @@ app.post('/api/owner-registration', async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return res.status(400).json({ error: 'Enter a valid email address.' });
   if (password.length < 12 || password.length > 128) return res.status(400).json({ error: 'Password must be 12–128 characters long.' });
   try {
-    const created = await createUser({ email, password, role: 'owner', name });
+    const created = await registerOwner({ email, password, name });
     return res.status(201).json({ id: created.id, email: created.email, name, role: 'owner' });
   } catch (e) {
     if (e.status === 422 || e.status === 409) return res.status(409).json({ error: 'An account with this email already exists.' });
@@ -60,6 +60,7 @@ app.use('/api', async (req, res, next) => {
   const token = (req.headers.authorization || '').replace(/^Bearer /, '');
   try {
     req.user = await getUser(token);
+    await initDb(token);
   } catch {
     return res.status(401).json({ error: 'Please sign in' });
   }
@@ -70,7 +71,7 @@ app.use('/api', async (req, res, next) => {
 
 app.use('/api', async (req, res, next) => {
   try {
-    await initDb();
+    // Database initialized with the authenticated user's session in the auth middleware.
   } catch (e) {
     console.error(e.message);
     return res.status(503).json({ error: 'Database unavailable' });
@@ -369,7 +370,7 @@ app.post('/api/supervisors', async (req, res) => {
   const email = `${slug}${crypto.randomInt(1000, 9999)}@vastra.local`;
   const password = crypto.randomBytes(9).toString('base64url');
   try {
-    const u = await createUser({ email, password, role: 'supervisor', name, shift });
+    const u = await createUser({ email, password, role: 'supervisor', name, shift }, (req.headers.authorization || '').replace(/^Bearer /, ''));
     const supervisor = { id: u.id, name, email, shift, phone: req.body.phone || '', active: true, createdAt: new Date().toISOString().slice(0, 10) };
     const db = loadDb();
     db.supervisors.push(supervisor);
