@@ -107,8 +107,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F4F3EF] text-[#141619]">
-      <aside className="hidden md:flex w-[248px] shrink-0 flex-col bg-[#111317] text-[#E6E4DD] border-r border-[#24282E]">
+    <div className="vastra-app min-h-screen flex bg-[#F4F3EF] text-[#141619]">
+      <aside className="vastra-sidebar hidden md:flex w-[248px] shrink-0 flex-col bg-[#111317] text-[#E6E4DD] border-r border-[#24282E]">
         <div className="px-5 py-5 border-b border-[#24282E] flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-md bg-[#1D4E89] flex items-center justify-center text-white">
             <Factory className="w-4 h-4" />
@@ -149,7 +149,7 @@ export default function App() {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white border-b border-[#DFDDD4] px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <header className="vastra-topbar bg-white border-b border-[#DFDDD4] px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-base font-semibold text-[#141619]">{OWNER_NAV.find((n) => n.id === tab)?.label}</h1>
             <p className="text-xs text-[#6B7076]">Multi-Agent Automated Textile Factory Management</p>
