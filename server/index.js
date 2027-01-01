@@ -91,6 +91,23 @@ app.get('/api/overview', (_req, res) => {
   });
 });
 
+app.post('/api/owners', async (req, res) => {
+  const name = String(req.body?.name || '').trim();
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const password = String(req.body?.password || '');
+  if (name.length < 2 || name.length > 100) return res.status(400).json({ error: 'Enter a valid name (2–100 characters).' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return res.status(400).json({ error: 'Enter a valid email address.' });
+  if (password.length < 12 || password.length > 128) return res.status(400).json({ error: 'Password must be 12–128 characters long.' });
+  try {
+    const created = await createUser({ email, password, role: 'owner', name });
+    return res.status(201).json({ id: created.id, email: created.email, name: created.user_metadata?.name || name, role: 'owner' });
+  } catch (e) {
+    if (e.status === 422 || e.status === 409) return res.status(409).json({ error: 'An account with this email may already exist.' });
+    console.error('Owner account creation failed:', e.message);
+    return res.status(500).json({ error: 'Could not create owner account. Check the authentication service configuration.' });
+  }
+});
+
 // Raw Materials
 app.get('/api/raw-materials', (_req, res) => {
   const db = loadDb();
