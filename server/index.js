@@ -42,7 +42,7 @@ app.post('/api/owner-registration', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
   if (name.length < 2 || name.length > 100) return res.status(400).json({ error: 'Enter a valid name (2–100 characters).' });
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254) return res.status(400).json({ error: 'Enter a valid email address.' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return res.status(400).json({ error: 'Enter a valid email address.' });
   if (password.length < 12 || password.length > 128) return res.status(400).json({ error: 'Password must be 12–128 characters long.' });
   try {
     const created = await createUser({ email, password, role: 'owner', name });
