@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { api } from './api.js';
 import LoginPage from './components/LoginPage.jsx';
+import OwnerAccountManager from './components/OwnerAccountManager.jsx';
 import SupervisorPortal from './components/SupervisorPortal.jsx';
 import Floor3D from './components/Floor3D.jsx';
 import OrdersView from './components/OrdersView.jsx';
@@ -154,6 +155,7 @@ export default function App() {
             <p className="text-xs text-[#6B7076]">Multi-Agent Automated Textile Factory Management</p>
           </div>
           <div className="flex items-center gap-2">
+            <OwnerAccountManager />
             <button onClick={loadOverview} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#F4F3EF] hover:bg-[#E7E5DC] border border-[#DFDDD4]">
               <RefreshCw className="w-3.5 h-3.5" /> Refresh
             </button>
