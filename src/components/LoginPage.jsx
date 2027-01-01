@@ -8,7 +8,15 @@ export default function LoginPage({ onLogin }) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);\n  const [registerOpen, setRegisterOpen] = useState(false);\n  const [ownerEmail, setOwnerEmail] = useState('');\n  const [ownerPassword, setOwnerPassword] = useState('');\n  const [newOwnerName, setNewOwnerName] = useState('');\n  const [newOwnerEmail, setNewOwnerEmail] = useState('');\n  const [newOwnerPassword, setNewOwnerPassword] = useState('');\n  const [registerBusy, setRegisterBusy] = useState(false);\n  const [registerMessage, setRegisterMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
+  const [ownerEmail, setOwnerEmail] = useState('');
+  const [ownerPassword, setOwnerPassword] = useState('');
+  const [newOwnerName, setNewOwnerName] = useState('');
+  const [newOwnerEmail, setNewOwnerEmail] = useState('');
+  const [newOwnerPassword, setNewOwnerPassword] = useState('');
+  const [registerBusy, setRegisterBusy] = useState(false);
+  const [registerMessage, setRegisterMessage] = useState('');
 
   const switchAccount = (type) => {
     setAccountType(type);
