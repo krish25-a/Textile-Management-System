@@ -93,6 +93,26 @@ app.get('/api/overview', (_req, res) => {
   const totalPicks = db.pickLogs.reduce((s, l) => s + l.picks, 0);
   const dayPicks = db.pickLogs.filter((l) => l.shift === 'Day').reduce((s, l) => s + l.picks, 0);
   const nightPicks = db.pickLogs.filter((l) => l.shift === 'Night').reduce((s, l) => s + l.picks, 0);
+
+  // Backfill a read-only four-agent assessment for existing historical logs.
+  // This makes the Copilot useful immediately after first login, before a new
+  // supervisor log has been submitted. Never persist or mutate historical data.
+  let displayedAgentRuns = db.agentRuns || [];
+  let displayedProposals = db.actionProposals || [];
+  if (displayedAgentRuns.length === 0 && db.pickLogs.length > 0) {
+    const latestLog = [...db.pickLogs].sort((a, b) =>
+      String(b.date).localeCompare(String(a.date)) || Number(a.picks) - Number(b.picks)
+    )[0];
+    const assessmentDb = structuredClone(db);
+    const generatedRun = runMultiAgentPipeline(latestLog, assessmentDb);
+    displayedAgentRuns = [generatedRun];
+    const knownIds = new Set(displayedProposals.map((p) => p.id));
+    displayedProposals = [
+      ...displayedProposals,
+      ...assessmentDb.actionProposals.filter((p) => !knownIds.has(p.id))
+    ];
+  }
+
   res.json({
     kpis: {
       totalPicks,
@@ -101,12 +121,12 @@ app.get('/api/overview', (_req, res) => {
       netPayroll: payroll.totalNetPayable,
       workerCount: db.workers.length,
       supervisorCount: db.supervisors.length,
-      pendingProposals: db.actionProposals.filter((a) => a.status === 'pending').length
+      pendingProposals: displayedProposals.filter((a) => a.status === 'pending').length
     },
     machines: db.machines,
     pickLogs: db.pickLogs,
-    agentRuns: db.agentRuns,
-    actionProposals: db.actionProposals
+    agentRuns: displayedAgentRuns,
+    actionProposals: displayedProposals
   });
 });
 
