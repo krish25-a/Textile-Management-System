@@ -122,3 +122,104 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #B4B1A5;
 }
+
+
+/* VastraOS refined operations interface */
+.vastra-app { background: #f3f1ee; }
+.vastra-app .vastra-sidebar {
+  background: #171316 !important;
+  border-right: 1px solid #30262b !important;
+  color: #f4edf0;
+}
+.vastra-app .vastra-sidebar nav button { border-radius: 9px; min-height: 40px; }
+.vastra-app .vastra-sidebar nav button:hover { background: #2b2026; }
+.vastra-app .vastra-sidebar nav button.bg-\[\#1D4E89\] { background: #7b2948 !important; }
+.vastra-app .vastra-topbar {
+  background: rgba(255,255,255,.94) !important;
+  border-bottom: 1px solid #e7e0e2 !important;
+  box-shadow: 0 3px 14px rgba(40,25,32,.035);
+}
+.vastra-app .card-3d {
+  border: 1px solid #e8e0e2;
+  border-radius: 14px;
+  box-shadow: 0 2px 5px rgba(35,22,28,.025), 0 10px 28px rgba(35,22,28,.045);
+}
+.vastra-app .card-3d:hover {
+  transform: translateY(-1px);
+  border-color: #d8cbd0;
+  box-shadow: 0 5px 18px rgba(35,22,28,.07);
+}
+.vastra-app button { transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.vastra-app input, .vastra-app select, .vastra-app textarea {
+  border-radius: 8px !important;
+  border-color: #ded5d8 !important;
+}
+.vastra-app input:focus, .vastra-app select:focus, .vastra-app textarea:focus {
+  outline: none;
+  border-color: #9c4a68 !important;
+  box-shadow: 0 0 0 3px rgba(156,74,104,.12);
+}
+.vastra-app table thead { letter-spacing: .045em; }
+.vastra-app tbody tr { transition: background .14s ease; }
+.vastra-app tbody tr:hover { background: #faf6f7; }
+.vastra-app .vastra-sidebar button:focus-visible,
+.vastra-app button:focus-visible { outline: 2px solid #c47b96; outline-offset: 2px; }
+
+.vastra-login {
+  background: radial-gradient(ellipse at 12% 12%, rgba(150,67,96,.12), transparent 35%), #f3f0ed;
+}
+.vastra-login-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: .34;
+  background-image: linear-gradient(rgba(65,40,49,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(65,40,49,.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+.vastra-login-card {
+  border: 1px solid rgba(73,45,55,.12);
+  border-radius: 18px;
+  background: #fffdfc;
+  box-shadow: 0 24px 70px rgba(44,25,33,.13), 0 2px 8px rgba(44,25,33,.05);
+}
+.vastra-login-brand {
+  display: flex; align-items: center; gap: 13px;
+  padding: 23px 28px;
+  background: linear-gradient(115deg, #1b1519, #282027 70%, #38232c);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.vastra-brand-mark {
+  display: grid; place-items: center; width: 43px; height: 43px; flex: 0 0 auto;
+  border-radius: 12px; color: white; background: linear-gradient(145deg,#a44f70,#702b48);
+  box-shadow: 0 5px 16px rgba(0,0,0,.24);
+}
+.vastra-role-tab {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  min-height: 43px; border-radius: 9px; color: #796c71; font-size: 12px; font-weight: 650;
+}
+.vastra-role-tab.active {
+  color: white; background: #702b48; box-shadow: 0 3px 9px rgba(85,35,55,.2);
+}
+.vastra-login-input-wrap {
+  display: flex; align-items: center; gap: 10px; min-height: 47px;
+  padding: 0 13px; border: 1px solid #e2dadd; border-radius: 9px;
+  color: #a08e95; background: #fff;
+}
+.vastra-login-input-wrap:focus-within { border-color: #9c4a68; box-shadow: 0 0 0 3px rgba(156,74,104,.11); }
+.vastra-login-input-wrap input {
+  width: 100%; min-width: 0; border: 0 !important; outline: 0 !important; box-shadow: none !important;
+  padding: 11px 0; color: #2a2024; background: transparent; font-size: 13px;
+}
+.vastra-login-input-wrap input::placeholder { color: #b5a9ad; }
+.vastra-password-toggle { display: grid; place-items: center; color: #8e7e84; padding: 5px; }
+.vastra-login-submit {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  margin-top: 5px; padding: 13px 15px; border-radius: 9px;
+  color: #fff; background: linear-gradient(105deg,#7b2948,#a34e6c);
+  font-size: 12px; font-weight: 700; box-shadow: 0 5px 14px rgba(123,41,72,.2);
+}
+.vastra-login-submit:hover { background: linear-gradient(105deg,#67213b,#8e3d5b); transform: translateY(-1px); }
+.vastra-login-submit:disabled { opacity: .65; cursor: wait; transform: none; }
+.vastra-login-error { border: 1px solid #f2caca; border-radius: 8px; background: #fff2f1; padding: 10px 12px; color: #a33131; font-size: 12px; }
+@media (max-width: 520px) {
+  .vastra-login-brand { padding: 20px 22px; }
+  .vastra-login-card > div:nth-child(2) { padding-left: 22px; padding-right: 22px; }
+}
