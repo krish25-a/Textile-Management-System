@@ -99,55 +99,49 @@ function saveFile(db) {
 }
 
 // ---- Supabase ----
-try { process.loadEnvFile(); } catch { /* no .env file */ }
-const URL_ = process.env.SUPABASE_URL?.replace(/\/$/, '');
-const KEY = process.env.SUPABASE_SECRET_KEY;
+const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/$/, "");
+const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 let cache = null;
+let accessToken = null;
 let queue = Promise.resolve();
-
-async function request(query, options = {}) {
-  const headers = { apikey: KEY, 'Content-Type': 'application/json', ...options.headers };
-  if (!KEY.startsWith('sb_')) headers.Authorization = `Bearer ${KEY}`;
-  const res = await fetch(`${URL_}/rest/v1/app_state${query}`, { ...options, headers });
-  if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
-  return res;
-}
-
 let pending = null;
 
-function push(data) {
-  const body = JSON.stringify({ id: 'vastra', data });
-  queue = queue.then(() => request('', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body }));
-  pending = queue;
-  queue = queue.catch((e) => console.error('SAVE TO SUPABASE FAILED:', e.message));
-  return pending;
+async function bridge(action, data) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error("Supabase configuration is incomplete");
+  if (!accessToken) throw new Error("A valid user session is required");
+  const response = await fetch(`${SUPABASE_URL}/functions/v1/vastra-bridge`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ action, ...(data === undefined ? {} : { data }) })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Supabase request failed");
+  return result;
 }
 
-// Wait until the latest save has reached Supabase (rejects if it failed)
-export const flushDb = () => pending || Promise.resolve();
-
-// Reads the latest data. Called for every request, as serverless copies do not share memory
-export async function initDb() {
-  if (!URL_ || !KEY) throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY');
-  await queue;
-  const rows = await (await request('?id=eq.vastra&select=data')).json();
-  if (rows.length) cache = rows[0].data;
-  else {
-    try { cache = loadFile(); } catch { cache = createSeedData(); }
+export async function initDb(token) {
+  accessToken = token;
+  const result = await bridge("getDb");
+  if (result.data) {
+    cache = result.data;
+    return;
   }
-  // Logins live in Supabase Auth: never keep passwords or demo accounts in app data
-  const dirty = !rows.length || cache.owner?.password || cache.supervisors?.some((s) => s.password);
+  cache = createSeedData();
   delete cache.owner?.password;
   cache.supervisors = (cache.supervisors || []).filter((s) => !s.password);
-  if (dirty) await push(cache);
+  await bridge("saveDb", cache);
 }
 
 export function loadDb() {
-  return cache ? structuredClone(cache) : loadFile();
+  return cache ? structuredClone(cache) : createSeedData();
 }
 
 export function saveDb(db) {
-  if (!cache) return saveFile(db);
+  if (!cache) throw new Error("Database is not initialized");
   cache = structuredClone(db);
-  push(cache);
+  queue = queue.then(() => bridge("saveDb", cache));
+  pending = queue;
+  queue = queue.catch((e) => console.error("SAVE TO SUPABASE FAILED:", e.message));
 }
+
+export const flushDb = () => pending || Promise.resolve();
