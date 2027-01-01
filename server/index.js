@@ -36,26 +36,21 @@ app.post('/api/refresh', async (req, res) => {
   }
 });
 
-// Public registration form, protected by re-authentication of an existing owner.
+// Public owner registration. New users can create their own owner login.
 app.post('/api/owner-registration', async (req, res) => {
-  const ownerEmail = String(req.body?.ownerEmail || '').trim();
-  const ownerPassword = String(req.body?.ownerPassword || '');
   const name = String(req.body?.name || '').trim();
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
   if (name.length < 2 || name.length > 100) return res.status(400).json({ error: 'Enter a valid name (2–100 characters).' });
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return res.status(400).json({ error: 'Enter a valid new email address.' });
-  if (password.length < 12 || password.length > 128) return res.status(400).json({ error: 'New password must be 12–128 characters long.' });
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254) return res.status(400).json({ error: 'Enter a valid email address.' });
+  if (password.length < 12 || password.length > 128) return res.status(400).json({ error: 'Password must be 12–128 characters long.' });
   try {
-    const approver = session(await signIn(ownerEmail, ownerPassword));
-    if (approver.role !== 'owner') return res.status(403).json({ error: 'Only an existing owner can approve owner registration.' });
     const created = await createUser({ email, password, role: 'owner', name });
     return res.status(201).json({ id: created.id, email: created.email, name, role: 'owner' });
   } catch (e) {
-    if (e.status === 422 || e.status === 409) return res.status(409).json({ error: 'An account with this email may already exist.' });
-    if (e.status === 400 || e.status === 401 || e.status === 403) return res.status(403).json({ error: 'Existing owner verification failed. Check the owner credentials.' });
-    console.error('Owner registration failed:', e.message);
-    return res.status(500).json({ error: 'Could not create owner account. Check the authentication service configuration.' });
+    if (e.status === 422 || e.status === 409) return res.status(409).json({ error: 'An account with this email already exists.' });
+    console.error('Public owner registration failed:', e.message);
+    return res.status(500).json({ error: 'Could not create owner account. Please try again later.' });
   }
 });
 
