@@ -13,6 +13,8 @@ export default function DirectoryView() {
   const [newWrk, setNewWrk] = useState({ name: '', skillLevel: 'Mid', phone: '', advanceBalance: '0' });
   const [advForm, setAdvForm] = useState({ workerId: '', amount: '', note: 'Mid-month advance' });
   const [createdCreds, setCreatedCreds] = useState(null);
+  // Keep newly issued passwords in memory only; never persist plaintext passwords.
+  const [visiblePasswords, setVisiblePasswords] = useState({});
 
   const load = async () => {
     const [w, s, cfg, shadow] = await Promise.all([api.getWorkers(), api.getSupervisors(), api.getSettings(), api.getShadowOwner()]);
@@ -32,6 +34,7 @@ export default function DirectoryView() {
     if (!newSup.name.trim()) return;
     const sup = await api.addSupervisor(newSup);
     setCreatedCreds(sup);
+    setVisiblePasswords((current) => ({ ...current, [sup.id]: sup.password }));
     setNewSup({ name: '', shift: 'Day', phone: '' });
     await load();
   };
@@ -211,6 +214,7 @@ export default function DirectoryView() {
                   <th className="px-3 py-2">Name</th>
                   <th className="px-3 py-2">Shift</th>
                   <th className="px-3 py-2">Login Email</th>
+                  <th className="px-3 py-2">Password</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ECEAE3]">
@@ -219,6 +223,14 @@ export default function DirectoryView() {
                     <td className="px-3 py-2.5 font-medium text-[#141619]">{s.name}</td>
                     <td className="px-3 py-2.5">{s.shift}</td>
                     <td className="px-3 py-2.5 font-mono-tech text-[#1D4E89]">{s.email}</td>
+                    <td className="px-3 py-2.5">
+                      {visiblePasswords[s.id] ? (
+                        <span className="inline-flex items-center gap-2">
+                          <span className="font-mono-tech font-semibold text-emerald-800">{visiblePasswords[s.id]}</span>
+                          <button type="button" onClick={() => navigator.clipboard?.writeText(visiblePasswords[s.id])} className="text-[#1D4E89] underline underline-offset-2">Copy</button>
+                        </span>
+                      ) : <span className="text-[#8A8F95]">Not available — password was shown only once</span>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
