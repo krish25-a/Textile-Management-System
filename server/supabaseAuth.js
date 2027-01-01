@@ -33,7 +33,7 @@ export const refresh = (refresh_token) => authCall('/token?grant_type=refresh_to
 export const getUser = async (token) => toUser(await authCall('/user', { token }));
 export const registerOwner = (payload) => bridge('registerOwner', payload);
 export const createUser = ({ email, password, role, name, shift }, token) =>
-  bridge('createSupervisor', { email, password, role, name, shift }, token);
+  bridge('createAccount', { email, password, role, name, shift }, token);
 
 export async function ensureOwner() {
   const { OWNER_EMAIL: email, OWNER_PASSWORD: password } = process.env;
