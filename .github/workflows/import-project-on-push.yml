@@ -1,0 +1,71 @@
+name: Import VastraOS project files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-project-on-push.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f vastraos-vercel.zip
+          mkdir -p /tmp/vastraos-import
+          unzip -q vastraos-vercel.zip -d /tmp/vastraos-import
+          test -f /tmp/vastraos-import/project123/package.json
+          cp -a /tmp/vastraos-import/project123/. .
+          rm -f .env
+          rm -rf server/data
+          rm -f vastraos-vercel.zip
+
+          cat > .env.example <<'EOF'
+          SUPABASE_URL=
+          SUPABASE_SECRET_KEY=
+          OWNER_EMAIL=
+          OWNER_PASSWORD=
+          EOF
+
+          cat > README.md <<'EOF'
+          # VastraOS — Industrial Textile Intelligence
+
+          Textile-factory management application built with React, Node.js, Express and Supabase.
+
+          ## Local setup
+          - Requires Node.js 20.12+ and npm.
+          - Run `npm install`.
+          - Copy `.env.example` to `.env` and fill in the values locally.
+          - Run `npm run dev`.
+
+          ## Production build
+          Run `npm run build`. The frontend output is generated in `dist/`.
+
+          ## Vercel environment variables
+          Configure `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `OWNER_EMAIL`, and `OWNER_PASSWORD` in Vercel Project Settings. Never commit `.env` or secrets.
+
+          Run the SQL in `supabase.sql` in the Supabase SQL editor before first use. Shared app state is stored in the Supabase `app_state` table.
+          EOF
+
+      - name: Commit extracted source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Import VastraOS application source"
+          git push
