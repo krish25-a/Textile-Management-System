@@ -53,6 +53,11 @@ export default function App() {
     }
   });
   const [tab, setTab] = useState('floor');
+  const [visitedTabs, setVisitedTabs] = useState(() => new Set(['floor']));
+  const navigate = (nextTab) => {
+    setVisitedTabs((current) => current.has(nextTab) ? current : new Set([...current, nextTab]));
+    setTab(nextTab);
+  };
   const [overview, setOverview] = useState(null);
   const [highlightMachines, setHighlightMachines] = useState([]);
   const [selectedMachine, setSelectedMachine] = useState('Loom 4');
@@ -126,7 +131,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                onClick={() => setTab(item.id)}
+                onClick={() => navigate(item.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors ${
                   active ? 'bg-[#1D4E89] text-white shadow-sm' : 'text-[#B5B9BF] hover:bg-[#1E2228] hover:text-white'
                 }`}
@@ -171,7 +176,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                onClick={() => setTab(item.id)}
+                onClick={() => navigate(item.id)}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium ${
                   tab === item.id ? 'bg-[#1D4E89] text-white' : 'bg-[#F4F3EF] text-[#454A50] border border-[#DFDDD4]'
                 }`}
@@ -183,7 +188,8 @@ export default function App() {
         </div>
 
         <main className="flex-1 p-5 lg:p-6 max-w-[1440px] w-full mx-auto space-y-5">
-          {tab === 'floor' && (
+          {visitedTabs.has('floor') && (
+            <div className={tab === 'floor' ? 'block' : 'hidden'}>
             <div className="space-y-5">
               <Floor3D
                 machines={overview?.machines || []}
@@ -260,23 +266,24 @@ export default function App() {
                 </div>
               </div>
             </div>
+            </div>
           )}
-          {tab === 'orders' && <OrdersView />}
-          {tab === 'materials' && <RawMaterialView />}
-          {tab === 'tasks' && <ProductionTasksView />}
-          {tab === 'sales' && <SalesProfitView />}
-          {tab === 'maintenance' && <MaintenanceView />}
-          {tab === 'reports' && <ShiftReportView />}
-          {tab === 'payroll' && <SmartPayrollView />}
-          {tab === 'directory' && <DirectoryView />}
-          {tab === 'copilot' && (
+          {visitedTabs.has('orders') && <div className={tab === 'orders' ? 'block' : 'hidden'}><OrdersView /></div>}
+          {visitedTabs.has('materials') && <div className={tab === 'materials' ? 'block' : 'hidden'}><RawMaterialView /></div>}
+          {visitedTabs.has('tasks') && <div className={tab === 'tasks' ? 'block' : 'hidden'}><ProductionTasksView /></div>}
+          {visitedTabs.has('sales') && <div className={tab === 'sales' ? 'block' : 'hidden'}><SalesProfitView /></div>}
+          {visitedTabs.has('maintenance') && <div className={tab === 'maintenance' ? 'block' : 'hidden'}><MaintenanceView /></div>}
+          {visitedTabs.has('reports') && <div className={tab === 'reports' ? 'block' : 'hidden'}><ShiftReportView /></div>}
+          {visitedTabs.has('payroll') && <div className={tab === 'payroll' ? 'block' : 'hidden'}><SmartPayrollView /></div>}
+          {visitedTabs.has('directory') && <div className={tab === 'directory' ? 'block' : 'hidden'}><DirectoryView /></div>}
+          {visitedTabs.has('copilot') && <div className={tab === 'copilot' ? 'block' : 'hidden'}>
             <MultiAgentCopilotView
               proposals={overview?.actionProposals || []}
               agentRuns={overview?.agentRuns || []}
               onApprove={handleApproveProposal}
               onHighlightMachines={setHighlightMachines}
             />
-          )}
+          </div>}
         </main>
       </div>
     </div>
