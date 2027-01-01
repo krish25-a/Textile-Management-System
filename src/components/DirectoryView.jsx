@@ -181,10 +181,26 @@ export default function DirectoryView() {
           </form>
 
           {createdCreds && (
-            <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
-              <div className="font-semibold flex items-center gap-1.5"><KeyRound className="w-4 h-4 text-emerald-700" /> Auto-Generated Login for {createdCreds.name}</div>
-              <div className="font-mono-tech">Email: <strong>{createdCreds.email}</strong></div>
-              <div className="font-mono-tech">Password: <strong>{createdCreds.password}</strong></div>
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950 space-y-3" role="status" aria-live="polite">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-1.5 font-semibold"><KeyRound className="h-4 w-4 text-emerald-700" /> Supervisor login created</div>
+                  <p className="mt-1 text-emerald-800">Save these credentials and share them securely. The password cannot be viewed again.</p>
+                </div>
+                <button type="button" onClick={() => setCreatedCreds(null)} className="rounded px-2 py-1 text-emerald-800 hover:bg-emerald-100">Dismiss</button>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <div className="rounded-md border border-emerald-200 bg-white p-3">
+                  <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">Login email</div>
+                  <div className="break-all font-mono-tech font-semibold">{createdCreds.email}</div>
+                  <button type="button" onClick={() => navigator.clipboard?.writeText(createdCreds.email)} className="mt-2 font-semibold text-emerald-800 underline underline-offset-2">Copy email</button>
+                </div>
+                <div className="rounded-md border border-emerald-200 bg-white p-3">
+                  <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">Temporary password</div>
+                  <div className="break-all font-mono-tech font-semibold">{createdCreds.password || 'Password was not returned — check the server response.'}</div>
+                  {createdCreds.password && <button type="button" onClick={() => navigator.clipboard?.writeText(createdCreds.password)} className="mt-2 font-semibold text-emerald-800 underline underline-offset-2">Copy password</button>}
+                </div>
+              </div>
             </div>
           )}
 
