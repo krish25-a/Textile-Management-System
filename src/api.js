@@ -38,7 +38,7 @@ async function req(path, options = {}, retried = false) {
 
 export const api = {
   login: (email, password) => req('/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
-  createOwner: (payload) => req('/owners', { method: 'POST', body: JSON.stringify(payload) }),
+  createOwner: (payload) => req('/owners', { method: 'POST', body: JSON.stringify(payload) }),\n  registerOwner: (payload) => req('/owner-registration', { method: 'POST', body: JSON.stringify(payload) }),
   getOverview: () => req('/overview'),
   getRawMaterials: () => req('/raw-materials'),
   addRawMaterial: (payload) => req('/raw-materials', { method: 'POST', body: JSON.stringify(payload) }),
