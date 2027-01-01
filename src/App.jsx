@@ -30,16 +30,16 @@ import DirectoryView from './components/DirectoryView.jsx';
 import MultiAgentCopilotView from './components/MultiAgentCopilotView.jsx';
 
 const OWNER_NAV = [
-  { id: 'floor', label: 'Dashboard', icon: Layers, badge: '3D' },
-  { id: 'orders', label: 'New Orders', icon: ShoppingBag, badge: 'AI' },
-  { id: 'materials', label: 'Raw Materials', icon: Package, badge: 'STK' },
-  { id: 'tasks', label: 'Production Tasks', icon: PlayCircle, badge: 'AI' },
-  { id: 'sales', label: 'Sales & Profit', icon: TrendingUp, badge: 'AI' },
-  { id: 'maintenance', label: 'Maintenance', icon: Wrench, badge: 'AI' },
-  { id: 'reports', label: 'Shift Reports', icon: BarChart3, badge: 'D/N' },
-  { id: 'payroll', label: 'Smart Payroll', icon: Wallet, badge: 'AUTO' },
-  { id: 'directory', label: 'Workers & Sup.', icon: Users, badge: 'AUTH' },
-  { id: 'copilot', label: 'AI Copilot', icon: Sparkles, badge: 'NL' }
+  { id: 'floor', label: 'Dashboard', icon: Layers },
+  { id: 'orders', label: 'New Orders', icon: ShoppingBag },
+  { id: 'materials', label: 'Raw Materials', icon: Package },
+  { id: 'tasks', label: 'Production Tasks', icon: PlayCircle },
+  { id: 'sales', label: 'Sales & Profit', icon: TrendingUp },
+  { id: 'maintenance', label: 'Maintenance', icon: Wrench },
+  { id: 'reports', label: 'Shift Reports', icon: BarChart3 },
+  { id: 'payroll', label: 'Smart Payroll', icon: Wallet },
+  { id: 'directory', label: 'Workers & Sup.', icon: Users },
+  { id: 'copilot', label: 'AI Copilot', icon: Sparkles }
 ];
 
 export default function App() {
@@ -137,9 +137,7 @@ export default function App() {
                 }`}
               >
                 <span className="flex items-center gap-2.5"><Icon className="w-4 h-4" /> {item.label}</span>
-                <span className={`text-[9px] font-mono-tech px-1.5 py-0.5 rounded ${active ? 'bg-white/20 text-white' : 'bg-[#24282E] text-[#8E939A]'}`}>
-                  {item.badge}
-                </span>
+
               </button>
             );
           })}
