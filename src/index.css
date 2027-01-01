@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F4F3EF;
+    color: #141619;
+  }
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Industrial Tactile 3D Surface */
+.card-3d {
+  background: #FFFFFF;
+  border: 1px solid #DFDDD4;
+  border-radius: 10px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 2px 4px rgba(20, 22, 25, 0.04),
+    0 6px 14px -4px rgba(20, 22, 25, 0.06);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Animated 3D Industrial Motion */
+@keyframes floatStage {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shuttleGlide {
+  0% { left: 6%; opacity: 0.35; }
+  50% { left: 82%; opacity: 1; }
+  100% { left: 6%; opacity: 0.35; }
+}
+
+.shuttle-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.shuttle-beam::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: shuttleGlide 2.2s ease-in-out infinite;
+}
+
+.iso-stage-float {
+  animation: floatStage 6s ease-in-out infinite;
+}
+
+.card-3d:hover {
+  transform: translateY(-3px);
+  border-color: #C9C6BA;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 6px 14px rgba(20, 22, 25, 0.08),
+    0 16px 32px -8px rgba(20, 22, 25, 0.14);
+}
+
+/* Subtle engineering grid background for 3D Floor */
+.floor-grid-bg {
+  background-color: #ECEAE3;
+  background-image:
+    linear-gradient(to right, rgba(20, 22, 25, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 25, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* True CSS 3D Isometric Stage */
+.iso-viewport {
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+
+.iso-stage {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iso-machine {
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.22s ease;
+}
+
+.iso-machine:hover {
+  transform: translateZ(14px);
+}
+
+.iso-machine-selected {
+  transform: translateZ(20px);
+}
+
+.iso-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: visible;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0CEC4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B4B1A5;
+}
