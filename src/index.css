@@ -831,3 +831,94 @@
 @media (prefers-reduced-motion:reduce) {
   .aether-app .iso-stage,.aether-app .iso-machine,.aether-app .iso-machine .iso-face:after { animation:none!important; }
 }
+
+
+/* AETHER VISIBILITY FIX — scoped only to Maintenance and New Orders.
+   Retains the Aether burgundy theme, page layout, WebGL scene and loom animation. */
+.aether-app .maintenance-view .maintenance-rules {
+  color:#f5eaf0!important;
+}
+.aether-app .maintenance-view .maintenance-rules strong,
+.aether-app .maintenance-view .maintenance-rules span { color:#f5eaf0!important; }
+.aether-app .maintenance-view .maintenance-machine-card {
+  color:#f8eff4!important;
+}
+.aether-app .maintenance-view .maintenance-machine-name {
+  color:#fff7fa!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.35);
+}
+.aether-app .maintenance-view .maintenance-machine-type,
+.aether-app .maintenance-view .maintenance-recommendation {
+  color:#d8c2cf!important;
+}
+.aether-app .maintenance-view .maintenance-metric-tile,
+.aether-app .orders-view .order-agent-metric-tile {
+  background:linear-gradient(145deg,#38243a,#2a1a30)!important;
+  background-color:#302035!important;
+  border:1px solid rgba(232,145,180,.3)!important;
+  color:#fff5f8!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.14);
+}
+.aether-app .maintenance-view .maintenance-metric-tile *,
+.aether-app .orders-view .order-agent-metric-tile * {
+  color:#fff5f8!important;
+}
+.aether-app .maintenance-view .maintenance-metric-label,
+.aether-app .orders-view .order-agent-metric-label {
+  color:#d8c2cf!important;
+  font-size:11px;
+  font-weight:600;
+}
+.aether-app .maintenance-view .maintenance-metric-value,
+.aether-app .orders-view .order-agent-metric-value {
+  color:#ffffff!important;
+  font-size:14px;
+  line-height:1.45;
+  font-weight:800!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.3);
+}
+.aether-app .orders-view .order-agent-verdict {
+  color:#f8eff4!important;
+}
+.aether-app .orders-view .order-agent-heading {
+  color:#f2c5d7!important;
+  letter-spacing:.12em;
+  font-weight:700;
+}
+.aether-app .orders-view .order-agent-decision {
+  background:linear-gradient(120deg,#38243a,#2a1a30)!important;
+  border:1px solid rgba(232,145,180,.36)!important;
+  color:#fff5f8!important;
+}
+.aether-app .orders-view .order-agent-decision * {
+  color:#fff5f8!important;
+}
+.aether-app .orders-view .order-agent-decision-title {
+  color:#fff7fa!important;
+  font-weight:850!important;
+}
+.aether-app .orders-view .order-agent-profit {
+  color:#f0dce5!important;
+}
+.aether-app .orders-view .order-agent-profit strong {
+  color:#8be2c1!important;
+}
+.aether-app .orders-view .order-agent-reasons,
+.aether-app .orders-view .order-agent-reasons li {
+  color:#e5d3de!important;
+}
+.aether-app .orders-view .order-agent-empty { color:#d8c2cf!important; }
+.aether-app .maintenance-view .maintenance-machine-card [class*="bg-emerald-50"] {
+  background:#173f35!important;color:#a7f3d0!important;border-color:#347b66!important;
+}
+.aether-app .maintenance-view .maintenance-machine-card [class*="bg-amber-50"] {
+  background:#4b381d!important;color:#fde68a!important;border-color:#92703b!important;
+}
+.aether-app .maintenance-view .maintenance-machine-card [class*="bg-red-50"] {
+  background:#4a2631!important;color:#fecdd3!important;border-color:#8c4b5d!important;
+}
+.aether-app .maintenance-view .maintenance-machine-card [class*="bg-emerald-50"] *,
+.aether-app .maintenance-view .maintenance-machine-card [class*="bg-amber-50"] *,
+.aether-app .maintenance-view .maintenance-machine-card [class*="bg-red-50"] * {
+  color:inherit!important;
+}
