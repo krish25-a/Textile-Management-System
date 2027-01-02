@@ -91,7 +91,7 @@ export default function App() {
 
   if (user.role === 'supervisor') {
     return (
-      <div className="aether-supervisor min-h-screen text-[#141619]">
+      <div className="loomscape-supervisor aether-supervisor min-h-screen text-[#141619]">
         <header className="bg-[#141619] text-white px-6 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-md bg-[#1D4E89] flex items-center justify-center"><Factory className="w-4 h-4" /></div>
