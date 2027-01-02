@@ -26,8 +26,8 @@ export default function MaintenanceView() {
           }`}>
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-sm font-semibold text-[#141619]">{m.machineId}</div>
-                <div className="text-[11px] text-[#6B7076]">{m.machineName}</div>
+                <div className="loom-machine-title text-sm font-semibold">{m.machineId}</div>
+                <div className="loom-machine-subtitle text-[11px]">{m.machineName}</div>
               </div>
               <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
                 m.maintenanceStatus === 'Maintenance Required'
@@ -42,25 +42,25 @@ export default function MaintenanceView() {
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-2 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                <div className="text-[#6B7076]">Avg Picks</div>
-                <div className="font-mono-tech font-bold">{m.avgPicks.toLocaleString('en-IN')}</div>
+              <div className="loom-metric-tile p-2 rounded border">
+                <div className="loom-metric-label">Avg Picks</div>
+                <div className="loom-metric-value font-mono-tech font-bold">{m.avgPicks.toLocaleString('en-IN')}</div>
               </div>
               <div className="p-2 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                <div className="text-[#6B7076]">Health Score</div>
+                <div className="loom-metric-label">Health Score</div>
                 <div className="font-mono-tech font-bold">{m.healthScore}%</div>
               </div>
               <div className="p-2 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                <div className="text-[#6B7076]">Below Limit</div>
+                <div className="loom-metric-label">Below Limit</div>
                 <div className="font-mono-tech font-bold">{m.belowLimitCount} / {m.shiftsLogged}</div>
               </div>
               <div className="p-2 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                <div className="text-[#6B7076]">Avg Downtime</div>
+                <div className="loom-metric-label">Avg Downtime</div>
                 <div className="font-mono-tech font-bold">{m.avgDowntime}m</div>
               </div>
             </div>
 
-            <div className="text-xs text-[#454A50] pt-1 border-t border-[#ECEAE3]">{m.recommendation}</div>
+            <div className="loom-machine-recommendation text-xs pt-1 border-t">{m.recommendation}</div>
           </div>
         ))}
       </div>
