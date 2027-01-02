@@ -60,8 +60,9 @@ export default function Floor3D({ machines = [], highlightMachines = [], selecte
 
       {/* 3D Architectural Stage */}
       <div
-        className="iso-viewport relative h-[410px] flex items-center justify-center overflow-hidden select-none"
+        className="iso-viewport relative flex items-center justify-center overflow-hidden select-none"
         style={{
+          height: `${Math.max(410, Math.ceil(machines.length / 3) * 130 + 180)}px`,
           background: 'radial-gradient(circle at 50% 35%, #232A36 0%, #12151C 72%)'
         }}
       >
