@@ -14,7 +14,13 @@ export default function RawMaterialView() {
 
   const [priceCheck, setPriceCheck] = useState(null);
   const load = () => api.getRawMaterials().then(setItems).catch(() => {});
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    const timer = window.setInterval(load, 7000);
+    const refreshOnFocus = () => load();
+    window.addEventListener('focus', refreshOnFocus);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refreshOnFocus); };
+  }, []);
 
   const handleCheckPrice = async () => {
     if (!form.costPerKg) return;
