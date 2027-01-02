@@ -1020,3 +1020,35 @@
 @media (prefers-reduced-motion:reduce) {
   .aether-app main { animation:aetherPageRise .82s cubic-bezier(.16,.8,.2,1) both!important; }
 }
+
+
+/* HARD OVERRIDE: Tailwind text utilities were winning in several nested views.
+   Higher-specificity app-scoped selectors force every actual text node to white. */
+html body .aether-app,
+html body .aether-app *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not([data-keep-status-color]) {
+  color:#ffffff!important;
+}
+html body .aether-app table,
+html body .aether-app table thead,
+html body .aether-app table tbody,
+html body .aether-app table tr,
+html body .aether-app table th,
+html body .aether-app table td,
+html body .aether-app table th *,
+html body .aether-app table td * {
+  color:#ffffff!important;
+}
+html body .aether-app input,
+html body .aether-app textarea,
+html body .aether-app select,
+html body .aether-app option,
+html body .aether-app button {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+html body .aether-app input::placeholder,
+html body .aether-app textarea::placeholder {
+  color:#ded5df!important;
+  -webkit-text-fill-color:#ded5df!important;
+  opacity:1!important;
+}
