@@ -65,6 +65,7 @@ export const api = {
   getSupervisors: () => req('/supervisors'),
   addSupervisor: (payload) => req('/supervisors', { method: 'POST', body: JSON.stringify(payload) }),
   getMachines: () => req('/machines'),
+  addMachine: (payload) => req('/machines', { method: 'POST', body: JSON.stringify(payload) }),
   getLogs: () => req('/logs'),
   addLog: (payload) => req('/logs', { method: 'POST', body: JSON.stringify(payload) }),
   getShiftReport: (date) => req(`/reports/shifts${date && date !== 'all' ? `?date=${encodeURIComponent(date)}` : ''}`),
