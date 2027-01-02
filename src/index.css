@@ -983,3 +983,40 @@
 @media (prefers-reduced-motion:reduce) {
   .aether-app main > div.block { animation:none!important; }
 }
+
+
+/* AETHER FINAL READABILITY OVERRIDE — all foreground copy is light */
+.aether-app,
+.aether-app *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon) {
+  color:#f7f3f7!important;
+}
+/* Keep muted supporting copy softer than primary text, but still readable. */
+.aether-app :where(small,caption,[class*="text-xs"],[class*="text-[10px]"],[class*="text-[11px]"]) {
+  color:#d5cbd5!important;
+}
+/* Darken any leftover light/white utility surfaces so white text never sits on white. */
+.aether-app :where(.bg-white,.bg-gray-50,.bg-slate-50,.bg-\[\#FFFFFF\],.bg-\[\#FFF\],.bg-\[\#F7F6F2\],.bg-\[\#F4F3EF\],.bg-\[\#ECEAE3\]) {
+  background:linear-gradient(145deg,#302338,#241a2c)!important;
+  border-color:rgba(232,145,180,.24)!important;
+}
+.aether-app :where(input,textarea,select,option) {
+  color:#fff!important;
+  background-color:#211827!important;
+}
+.aether-app :where(input::placeholder,textarea::placeholder) { color:#c8b9c6!important; }
+/* Always replay the page-rise transition when the active tab changes. */
+.aether-app main {
+  perspective:1400px;
+  transform-style:preserve-3d;
+  transform-origin:50% 15%;
+  animation:aetherPageRise .82s cubic-bezier(.16,.8,.2,1) both!important;
+}
+@keyframes aetherPageRise {
+  0% { opacity:0;transform:perspective(1400px) translate3d(0,54px,-120px) rotateX(8deg) scale(.96);filter:blur(6px); }
+  68% { opacity:1;filter:blur(0); }
+  100% { opacity:1;transform:perspective(1400px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0); }
+}
+/* Do not suppress this requested transition when the OS has reduced-motion enabled. */
+@media (prefers-reduced-motion:reduce) {
+  .aether-app main { animation:aetherPageRise .82s cubic-bezier(.16,.8,.2,1) both!important; }
+}
