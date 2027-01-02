@@ -89,7 +89,7 @@ export default function RawMaterialView() {
             ? 'bg-red-50 border-red-200 text-red-900'
             : priceCheck.verdict === 'NEGOTIATE'
             ? 'bg-amber-50 border-amber-200 text-amber-900'
-            : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+            : 'bg-[#E8EEF3] border-[#C8D5E0] text-[#263746]'
         }`}>
           {priceCheck.verdict === 'APPROVE' ? <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> : <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />}
           <div>
