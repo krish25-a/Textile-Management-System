@@ -69,7 +69,7 @@ export function evaluateOrderFeasibility(input, db) {
 }
 
 export function computeSalesAndProfit(db, period = 'all') {
-  const now = new Date('2026-12-28');
+  const now = new Date();
   const orderProfits = db.orders.map((o) => {
     const rm = db.rawMaterials.find((r) => r.id === o.materialId) || db.rawMaterials[0];
     const costPerKg = rm ? rm.costPerKg : 290;
