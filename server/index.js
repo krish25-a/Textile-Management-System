@@ -411,7 +411,7 @@ app.post('/api/machines', (req, res) => {
   if (name.length < 2 || name.length > 80) return res.status(400).json({ error: 'Enter a machine name (2–80 characters).' });
   if (targetPicks < 50000 || targetPicks > 300000) return res.status(400).json({ error: 'Target picks must be between 50,000 and 300,000.' });
   if (ratePer1000Picks <= 0 || ratePer1000Picks > 100) return res.status(400).json({ error: 'Enter a valid payroll rate per 1,000 picks.' });
-  const nextNumber = db.machines.reduce((max, m) => Math.max(max, Number(String(m.id).match(/Loom\\s+(\\d+)/i)?.[1] || 0)), 0) + 1;
+  const nextNumber = db.machines.reduce((max, m) => Math.max(max, Number(String(m.id).match(/Loom\s+(\d+)/i)?.[1] || 0)), 0) + 1;
   const machine = {
     id: `Loom ${nextNumber}`, name, type, targetPicks, maxPicksPerShift: Math.round(targetPicks * 1.1),
     dayLimit: targetPicks, nightLimit: targetPicks, ratePer1000Picks,
