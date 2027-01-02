@@ -91,7 +91,7 @@ export default function App() {
 
   if (user.role === 'supervisor') {
     return (
-      <div className="min-h-screen bg-[#F4F3EF] text-[#141619]">
+      <div className="loomscape-supervisor min-h-screen text-[#141619]">
         <header className="bg-[#141619] text-white px-6 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-md bg-[#1D4E89] flex items-center justify-center"><Factory className="w-4 h-4" /></div>
@@ -112,15 +112,15 @@ export default function App() {
   }
 
   return (
-    <div className="vastra-app min-h-screen flex bg-[#F4F3EF] text-[#141619]">
+    <div className="vastra-app loomscape-app min-h-screen flex text-[#141619]">
       <aside className="vastra-sidebar hidden md:flex w-[248px] shrink-0 flex-col bg-[#111317] text-[#E6E4DD] border-r border-[#24282E]">
         <div className="px-5 py-5 border-b border-[#24282E] flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-md bg-[#1D4E89] flex items-center justify-center text-white">
             <Factory className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-sm font-semibold tracking-tight text-white">VastraOS 3D</div>
-            <div className="text-[10px] font-mono-tech text-[#8E939A] uppercase tracking-wider">Autonomous Factory AI</div>
+            <div className="text-sm font-semibold tracking-tight text-white">VastraOS / Loomscape</div>
+            <div className="text-[10px] font-mono-tech text-[#8E939A] uppercase tracking-wider">TEXTILE INTELLIGENCE STUDIO</div>
           </div>
         </div>
 
@@ -155,7 +155,7 @@ export default function App() {
         <header className="vastra-topbar bg-white border-b border-[#DFDDD4] px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-base font-semibold text-[#141619]">{OWNER_NAV.find((n) => n.id === tab)?.label}</h1>
-            <p className="text-xs text-[#6B7076]">Multi-Agent Automated Textile Factory Management</p>
+            <p className="text-xs text-[#6B7076]">Live textile operations · 3D factory intelligence</p>
           </div>
           <div className="flex items-center gap-2">
             <OwnerAccountManager />
