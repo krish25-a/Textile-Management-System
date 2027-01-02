@@ -40,13 +40,13 @@ export default function LoginPage({ onLogin }) {
   };
 
   return (
-    <main className="vastra-login min-h-screen relative flex items-center justify-center px-4 py-10">
+    <main className="vastra-login loomscape-login min-h-screen relative flex items-center justify-center px-4 py-10">
       <div className="vastra-login-grid" aria-hidden="true" />
       <div className="vastra-login-card relative z-10 w-full max-w-[460px] overflow-hidden">
         <div className="vastra-login-brand">
           <div className="vastra-brand-mark"><Factory size={23} strokeWidth={1.8} /></div>
           <div className="min-w-0">
-            <div className="text-lg font-semibold tracking-tight text-white">VastraOS <span className="text-[#D69AAE]">/</span> 3D</div>
+            <div className="text-lg font-semibold tracking-tight text-white">VastraOS <span className="text-[#D69AAE]">/</span> Loomscape</div>
             <p className="mt-0.5 text-[11px] tracking-[0.12em] uppercase text-white/50">Textile operations platform</p>
           </div>
           <span className="ml-auto hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-white/60"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> SECURE ACCESS</span>
@@ -85,7 +85,7 @@ export default function LoginPage({ onLogin }) {
               <ArrowRight size={17} />
             </button>
           </form>
-          {accountType === 'owner' && <div className="mt-5 text-center"><button type="button" onClick={() => { setRegisterOpen(true); setRegisterMessage(''); setError(''); }} className="inline-flex items-center gap-2 text-xs font-semibold text-[#8A3655] hover:text-[#62233D]"><UserPlus size={15} /> Create an owner account</button><p className="mt-1 text-[10px] text-[#9B8D92]">New owner accounts require approval by an existing owner.</p></div>}
+          {accountType === 'owner' && <div className="mt-5 text-center"><button type="button" onClick={() => { setRegisterOpen(true); setRegisterMessage(''); setError(''); }} className="inline-flex items-center gap-2 text-xs font-semibold text-[#8A3655] hover:text-[#62233D]"><UserPlus size={15} /> Create an owner account</button><p className="mt-1 text-[10px] text-[#9B8D92]">Create your owner access to the shared factory workspace.</p></div>}
           {registerOpen && <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#171316]/60 p-4">
             <section role="dialog" aria-modal="true" aria-labelledby="owner-register-title" className="w-full max-w-md rounded-2xl border border-[#E8DDE1] bg-[#FFFEFD] p-6 shadow-2xl">
               <div className="mb-4 flex items-center justify-between"><div><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#A45B75]">New workspace access</p><h2 id="owner-register-title" className="mt-1 text-xl font-semibold text-[#21191D]">Create owner account</h2></div><button type="button" onClick={() => setRegisterOpen(false)} aria-label="Close" className="rounded-lg p-2 text-[#82777B] hover:bg-[#F5F0F1]"><X size={18}/></button></div>
