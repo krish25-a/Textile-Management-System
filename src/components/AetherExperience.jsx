@@ -44,10 +44,10 @@ export default function AetherExperience({ section = 'floor' }) {
 
     const world = new THREE.Group();
     scene.add(world);
-    const geometry = new THREE.PlaneGeometry(112, 72, 180, 120);
+    const geometry = new THREE.PlaneGeometry(112, 72, 140, 92);
     geometry.rotateX(-Math.PI / 2);
     const base = geometry.attributes.position.array.slice();
-    const colors = new Float32Array(geometry.attributes.position.count * 3);
+    const colors = new Float32Array(geometry.attributes.position.count * 3);\n    const low = new THREE.Color('#251226');\n    const mid = new THREE.Color('#7b244e');\n    const high = new THREE.Color('#d64e83');
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const material = new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: 0.78, metalness: 0.08,
