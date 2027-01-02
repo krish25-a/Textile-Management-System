@@ -76,8 +76,8 @@ export default function Floor3D({ machines = [], highlightMachines = [], selecte
         </div>
 
         <div
-          className="iso-stage relative w-[470px] h-[270px]"
-          style={{ transform: `scale(${zoom}) rotateX(${rotX}deg) rotateZ(${rotZ}deg)` }}
+          className="iso-stage relative w-[470px]"
+          style={{ height: `${Math.max(270, Math.ceil(machines.length / 3) * 130 + 10)}px`, transform: `scale(${zoom}) rotateX(${rotX}deg) rotateZ(${rotZ}deg)` }}
         >
           {/* Thick extruded concrete floor deck */}
           <div
