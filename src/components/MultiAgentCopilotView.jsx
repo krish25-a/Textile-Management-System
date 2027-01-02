@@ -117,7 +117,7 @@ export default function MultiAgentCopilotView({ proposals = [], agentRuns = [], 
           {displayProposals.map((p) => (
             <div key={p.id} className="p-3 rounded-lg border border-[#DFDDD4] bg-[#FAF9F6] space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-mono-tech text-[10px] font-semibold text-[#1D4E89]">{p.agent}</span>
+                <span className="loom-agent-name font-mono-tech text-[10px] font-semibold">{p.agent}</span>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${
                   p.status === 'approved' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
                 }`}>
@@ -145,8 +145,8 @@ export default function MultiAgentCopilotView({ proposals = [], agentRuns = [], 
             </div>
             {agentRuns[0].findings.map((f) => (
               <div key={f.agent} className="text-[11px] flex justify-between gap-2 py-1 border-b border-[#F2F0EA]">
-                <span className="font-medium text-[#141619]">{f.agent}</span>
-                <span className="font-mono-tech text-[#1D4E89]">{f.status}</span>
+                <span className="loom-agent-run-name font-medium">{f.agent}</span>
+                <span className="loom-agent-run-status font-mono-tech">{f.status}</span>
               </div>
             ))}
           </div>
