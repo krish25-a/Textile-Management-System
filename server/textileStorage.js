@@ -10,52 +10,51 @@ try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch { /* read-only host *
 
 function createSeedData() {
   return {
+    demoDataRevision: 2,
     owner: { id: 'owner', name: 'Factory Owner', email: 'owner@vastra.local', password: 'owner123', role: 'owner' },
     supervisors: [
       { id: 'sup-1', name: 'Rajesh Sharma', email: 'rajesh@vastra.local', password: 'sup123', shift: 'Day', phone: '+91 98250 11201', active: true, createdAt: '2026-12-01' },
       { id: 'sup-2', name: 'Vikram Singh', email: 'vikram@vastra.local', password: 'sup456', shift: 'Night', phone: '+91 98250 11202', active: true, createdAt: '2026-12-05' }
     ],
     workers: [
-      { id: 'wrk-1', name: 'Ramesh Patel', skillLevel: 'Senior', phone: '+91 98791 40101', preferredMachine: 'Loom 1', advanceBalance: 1500, active: true },
+      { id: 'wrk-1', name: 'Ramesh Patel', skillLevel: 'Senior', phone: '+91 98791 40101', preferredMachine: 'Loom 1', advanceBalance: 1200, active: true },
       { id: 'wrk-2', name: 'Suresh Verma', skillLevel: 'Senior', phone: '+91 98791 40102', preferredMachine: 'Loom 2', advanceBalance: 500, active: true },
-      { id: 'wrk-3', name: 'Mahesh Yadav', skillLevel: 'Mid', phone: '+91 98791 40103', preferredMachine: 'Loom 4', advanceBalance: 1000, active: true },
-      { id: 'wrk-4', name: 'Karan Nair', skillLevel: 'Senior', phone: '+91 98791 40104', preferredMachine: 'Loom 5', advanceBalance: 0, active: true },
-      { id: 'wrk-5', name: 'Ajay Chauhan', skillLevel: 'Mid', phone: '+91 98791 40105', preferredMachine: 'Loom 3', advanceBalance: 800, active: true },
-      { id: 'wrk-6', name: 'Deepak Joshi', skillLevel: 'Junior', phone: '+91 98791 40106', preferredMachine: 'Loom 6', advanceBalance: 0, active: true }
+      { id: 'wrk-3', name: 'Mahesh Yadav', skillLevel: 'Mid', phone: '+91 98791 40103', preferredMachine: 'Loom 4', advanceBalance: 800, active: true },
+      { id: 'wrk-4', name: 'Karan Nair', skillLevel: 'Senior', phone: '+91 98791 40104', preferredMachine: 'Loom 5', advanceBalance: 0, active: true }
     ],
     machines: [
       { id: 'Loom 1', name: 'Airjet Loom 1', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'running', healthScore: 96, row: 0, col: 0 },
-      { id: 'Loom 2', name: 'Airjet Loom 2', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'running', healthScore: 92, row: 0, col: 1 },
-      { id: 'Loom 3', name: 'Rapier Loom 3', type: 'Rapier', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.85, status: 'running', healthScore: 89, row: 0, col: 2 },
-      { id: 'Loom 4', name: 'Airjet Loom 4', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'alert', healthScore: 61, row: 1, col: 0 },
-      { id: 'Loom 5', name: 'Rapier Loom 5', type: 'Rapier', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.85, status: 'running', healthScore: 94, row: 1, col: 1 },
-      { id: 'Loom 6', name: 'Airjet Loom 6', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'idle', healthScore: 84, row: 1, col: 2 }
+      { id: 'Loom 2', name: 'Airjet Loom 2', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'running', healthScore: 93, row: 0, col: 1 },
+      { id: 'Loom 3', name: 'Rapier Loom 3', type: 'Rapier', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.85, status: 'running', healthScore: 91, row: 0, col: 2 },
+      { id: 'Loom 4', name: 'Airjet Loom 4', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'alert', healthScore: 72, row: 1, col: 0 },
+      { id: 'Loom 5', name: 'Rapier Loom 5', type: 'Rapier', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.85, status: 'running', healthScore: 95, row: 1, col: 1 },
+      { id: 'Loom 6', name: 'Airjet Loom 6', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'running', healthScore: 90, row: 1, col: 2 },
+      { id: 'Loom 7', name: 'Airjet Loom 7', type: 'Airjet', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.90, status: 'running', healthScore: 94, row: 2, col: 0 },
+      { id: 'Loom 8', name: 'Rapier Loom 8', type: 'Rapier', maxPicksPerShift: 195000, targetPicks: 180000, dayLimit: 180000, nightLimit: 190000, ratePer1000Picks: 0.85, status: 'idle', healthScore: 87, row: 2, col: 1 }
     ],
     rawMaterials: [
-      { id: 'RM-1', name: '40s Combed Cotton Yarn', date: '2026-12-20', boughtKg: 4200, assignedKg: 2600, costPerKg: 315, supplier: 'Vardhman Spinning' },
-      { id: 'RM-2', name: '30s Carded Cotton Yarn', date: '2026-12-22', boughtKg: 3500, assignedKg: 1800, costPerKg: 270, supplier: 'Trident Yarns' },
-      { id: 'RM-3', name: '20s Open-End Cotton Yarn', date: '2026-12-25', boughtKg: 2400, assignedKg: 900, costPerKg: 225, supplier: 'Nitin Spinners' }
+      { id: 'RM-1', name: '40s Combed Cotton Yarn', date: '2026-12-20', boughtKg: 4500, assignedKg: 1625, costPerKg: 285, supplier: 'Vardhman Spinning' },
+      { id: 'RM-2', name: '30s Carded Cotton Yarn', date: '2026-12-22', boughtKg: 4500, assignedKg: 1509, costPerKg: 280, supplier: 'Trident Yarns' },
+      { id: 'RM-3', name: '20s Open-End Cotton Yarn', date: '2026-12-25', boughtKg: 4500, assignedKg: 1485, costPerKg: 270, supplier: 'Nitin Spinners' },
+      { id: 'RM-4', name: 'Combed Cotton Yarn 40s', date: '2026-12-27', boughtKg: 4500, assignedKg: 1408, costPerKg: 275, supplier: 'Sutlej Textiles' }
     ],
     orders: [
-      { id: 'Order 1', buyer: 'Arvind Retail', fabric: 'Cotton Poplin', meters: 20000, gsm: 140, width: 58, pricePerMeter: 118, deadline: '2027-01-10', materialId: 'RM-1', requiredKg: 2600, status: 'completed', completedDate: '2026-12-28', verdict: 'ACCEPT' },
-      { id: 'Order 2', buyer: 'Shahi Exports', fabric: 'Oxford Shirting', meters: 14000, gsm: 150, width: 58, pricePerMeter: 126, deadline: '2027-01-15', materialId: 'RM-2', requiredKg: 1800, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
-      { id: 'Order 3', buyer: 'Raymond Workwear', fabric: 'Twill Canvas', meters: 8000, gsm: 180, width: 60, pricePerMeter: 152, deadline: '2027-01-18', materialId: 'RM-3', requiredKg: 900, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' }
+      { id: 'Order 1', buyer: 'Arvind Retail', fabric: 'Cotton Poplin', meters: 7000, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-08', materialId: 'RM-1', requiredKg: 1625, status: 'completed', completedDate: '2026-12-28', verdict: 'ACCEPT' },
+      { id: 'Order 2', buyer: 'Shahi Exports', fabric: 'Oxford Shirting', meters: 6500, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-10', materialId: 'RM-2', requiredKg: 1509, status: 'completed', completedDate: '2026-12-30', verdict: 'ACCEPT' },
+      { id: 'Order 3', buyer: 'Raymond Workwear', fabric: 'Twill Canvas', meters: 6000, gsm: 160, width: 58, pricePerMeter: 100, deadline: '2027-01-12', materialId: 'RM-3', requiredKg: 1485, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 4', buyer: 'Surat Textile House', fabric: 'Cotton Satin', meters: 6500, gsm: 140, width: 58, pricePerMeter: 92, deadline: '2027-01-15', materialId: 'RM-4', requiredKg: 1408, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' }
     ],
     tasks: [
-      { id: 'Task 1', orderId: 'Order 1', title: 'Arvind Retail — Cotton Poplin', machineId: 'Loom 1', targetMeters: 20000, completedMeters: 20000, status: 'ended', startedAt: '2026-12-18', endedAt: '2026-12-28' },
-      { id: 'Task 2', orderId: 'Order 2', title: 'Shahi Exports — Oxford Shirting', machineId: 'Loom 2', targetMeters: 14000, completedMeters: 6250, status: 'active', startedAt: '2026-12-24', endedAt: null },
-      { id: 'Task 3', orderId: 'Order 3', title: 'Raymond Workwear — Twill Canvas', machineId: 'Loom 3', targetMeters: 8000, completedMeters: 2900, status: 'active', startedAt: '2026-12-26', endedAt: null }
+      { id: 'Task 1', orderId: 'Order 1', title: 'Arvind Retail — Cotton Poplin', machineId: 'Loom 1', targetMeters: 7000, completedMeters: 7000, status: 'ended', startedAt: '2026-12-18', endedAt: '2026-12-28' },
+      { id: 'Task 2', orderId: 'Order 2', title: 'Shahi Exports — Oxford Shirting', machineId: 'Loom 2', targetMeters: 6500, completedMeters: 6500, status: 'ended', startedAt: '2026-12-22', endedAt: '2026-12-30' },
+      { id: 'Task 3', orderId: 'Order 3', title: 'Raymond Workwear — Twill Canvas', machineId: 'Loom 3', targetMeters: 6000, completedMeters: 3850, status: 'active', startedAt: '2026-12-26', endedAt: null },
+      { id: 'Task 4', orderId: 'Order 4', title: 'Surat Textile House — Cotton Satin', machineId: 'Loom 5', targetMeters: 6500, completedMeters: 2900, status: 'active', startedAt: '2026-12-28', endedAt: null }
     ],
     pickLogs: [
-      { id: 'LOG-101', date: '2026-12-28', shift: 'Day', machineId: 'Loom 1', workerId: 'wrk-1', workerName: 'Ramesh Patel', supervisorName: 'Rajesh Sharma', picks: 186000, downtimeMin: 12, notes: 'Above day limit' },
-      { id: 'LOG-102', date: '2026-12-28', shift: 'Day', machineId: 'Loom 2', workerId: 'wrk-2', workerName: 'Suresh Verma', supervisorName: 'Rajesh Sharma', picks: 176000, downtimeMin: 20, notes: 'Normal shift' },
-      { id: 'LOG-103', date: '2026-12-28', shift: 'Day', machineId: 'Loom 3', workerId: 'wrk-5', workerName: 'Ajay Chauhan', supervisorName: 'Rajesh Sharma', picks: 182000, downtimeMin: 14, notes: 'Steady picks' },
-      { id: 'LOG-104', date: '2026-12-28', shift: 'Night', machineId: 'Loom 4', workerId: 'wrk-3', workerName: 'Mahesh Yadav', supervisorName: 'Vikram Singh', picks: 118000, downtimeMin: 75, notes: 'Weft tension drops' },
-      { id: 'LOG-105', date: '2026-12-28', shift: 'Night', machineId: 'Loom 5', workerId: 'wrk-4', workerName: 'Karan Nair', supervisorName: 'Vikram Singh', picks: 192000, downtimeMin: 10, notes: 'Strong night run' },
-      { id: 'LOG-106', date: '2026-12-27', shift: 'Day', machineId: 'Loom 1', workerId: 'wrk-1', workerName: 'Ramesh Patel', supervisorName: 'Rajesh Sharma', picks: 184000, downtimeMin: 15, notes: 'Full shift' },
-      { id: 'LOG-107', date: '2026-12-27', shift: 'Day', machineId: 'Loom 2', workerId: 'wrk-2', workerName: 'Suresh Verma', supervisorName: 'Rajesh Sharma', picks: 181000, downtimeMin: 18, notes: 'Cone change' },
-      { id: 'LOG-108', date: '2026-12-27', shift: 'Night', machineId: 'Loom 4', workerId: 'wrk-3', workerName: 'Mahesh Yadav', supervisorName: 'Vikram Singh', picks: 122000, downtimeMin: 60, notes: 'Repeated stops' },
-      { id: 'LOG-109', date: '2026-12-27', shift: 'Night', machineId: 'Loom 5', workerId: 'wrk-4', workerName: 'Karan Nair', supervisorName: 'Vikram Singh', picks: 191000, downtimeMin: 14, notes: 'Normal run' }
+      { id: 'LOG-101', date: '2026-12-30', shift: 'Day', machineId: 'Loom 1', workerId: 'wrk-1', workerName: 'Ramesh Patel', supervisorName: 'Rajesh Sharma', picks: 184000, downtimeMin: 14, notes: 'Steady production' },
+      { id: 'LOG-102', date: '2026-12-30', shift: 'Day', machineId: 'Loom 2', workerId: 'wrk-2', workerName: 'Suresh Verma', supervisorName: 'Rajesh Sharma', picks: 179000, downtimeMin: 18, notes: 'Routine cone change' },
+      { id: 'LOG-103', date: '2026-12-30', shift: 'Night', machineId: 'Loom 4', workerId: 'wrk-3', workerName: 'Mahesh Yadav', supervisorName: 'Vikram Singh', picks: 158000, downtimeMin: 38, notes: 'Weft tension inspection advised' },
+      { id: 'LOG-104', date: '2026-12-30', shift: 'Night', machineId: 'Loom 5', workerId: 'wrk-4', workerName: 'Karan Nair', supervisorName: 'Vikram Singh', picks: 188000, downtimeMin: 16, notes: 'Normal night run' }
     ],
     agentRuns: [],
     actionProposals: [
@@ -145,13 +144,53 @@ function reconcileMaterialAssignments(db) {
   return db.rawMaterials.some((r, i) => before[i] !== Number(r.assignedKg || 0));
 }
 
+function migrateDemoData(db) {
+  if (Number(db.demoDataRevision || 0) >= 2) return false;
+  const seed = createSeedData();
+  const seedIds = (items) => new Set(items.map((item) => item.id));
+  const seededOrderIds = new Set(['Order 1', 'Order 2', 'Order 3']);
+  const seededTaskIds = new Set(['Task 1', 'Task 2', 'Task 3']);
+  const seededLogIds = new Set(Array.from({ length: 9 }, (_, i) => `LOG-${101 + i}`));
+  const seededMaterialIds = new Set(['RM-1', 'RM-2', 'RM-3']);
+  const seededMachineIds = new Set(seed.machines.map((m) => m.id));
+  const seededWorkerIds = new Set(['wrk-1', 'wrk-2', 'wrk-3', 'wrk-4', 'wrk-5', 'wrk-6']);
+
+  db.workers = [
+    ...seed.workers,
+    ...(db.workers || []).filter((w) => !seededWorkerIds.has(w.id))
+  ];
+  db.machines = [
+    ...seed.machines,
+    ...(db.machines || []).filter((m) => !seededMachineIds.has(m.id))
+  ];
+  db.rawMaterials = [
+    ...seed.rawMaterials,
+    ...(db.rawMaterials || []).filter((m) => !seededMaterialIds.has(m.id) && m.id !== 'RM-4')
+  ];
+  db.orders = [
+    ...seed.orders,
+    ...(db.orders || []).filter((o) => !seededOrderIds.has(o.id) && o.id !== 'Order 4')
+  ];
+  db.tasks = [
+    ...seed.tasks,
+    ...(db.tasks || []).filter((t) => !seededTaskIds.has(t.id) && t.id !== 'Task 4')
+  ];
+  db.pickLogs = [
+    ...seed.pickLogs,
+    ...(db.pickLogs || []).filter((log) => !seededLogIds.has(log.id))
+  ];
+  db.demoDataRevision = 2;
+  return true;
+}
+
 export async function initDb(token) {
   accessToken = token;
   const result = await bridge("getDb");
   if (result.data) {
     cache = result.data;
+    const migrated = migrateDemoData(cache);
     const changed = reconcileMaterialAssignments(cache);
-    if (changed) await bridge("saveDb", cache);
+    if (migrated || changed) await bridge("saveDb", cache);
     return;
   }
   cache = createSeedData();
