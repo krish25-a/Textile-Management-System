@@ -31,7 +31,7 @@ export default function MultiAgentCopilotView({ proposals = [], agentRuns = [], 
   };
 
   const agentOrder = ['Integrity Agent', 'Performance Agent', 'Payroll Agent', 'Strategist Agent'];
-  const displayProposals = agentOrder.map((agent) => proposals.find((p) => p.agent === agent)).filter(Boolean);
+  const displayProposals = agentOrder.map((agent) => ({ agent, proposal: proposals.find((p) => p.agent === agent) }));
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
