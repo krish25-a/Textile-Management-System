@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Bot, Send, CheckCircle2, Sparkles, AlertTriangle } from 'lucide-react';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { api } from '../api.js';
 
 const PROMPTS = [
@@ -30,6 +29,9 @@ export default function MultiAgentCopilotView({ proposals = [], agentRuns = [], 
       setLoading(false);
     }
   };
+
+  const agentOrder = ['Integrity Agent', 'Performance Agent', 'Payroll Agent', 'Strategist Agent'];
+  const displayProposals = agentOrder.map((agent) => proposals.find((p) => p.agent === agent)).filter(Boolean);
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
@@ -74,23 +76,30 @@ export default function MultiAgentCopilotView({ proposals = [], agentRuns = [], 
             {response.chartData?.length > 0 && (
               <div>
                 <div className="text-xs font-semibold text-[#141619] mb-2">{response.chartTitle}</div>
-                <div className="h-[200px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={response.chartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E5E3DA" vertical={false} />
-                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#6B7076' }} />
-                      <YAxis tick={{ fontSize: 11, fill: '#6B7076' }} />
-                      <Tooltip contentStyle={{ background: '#FFFFFF', border: '1px solid #DFDDD4', borderRadius: 8, fontSize: 12 }} />
-                      {response.chartType === 'dual' ? (
-                        <>
-                          <Bar dataKey="day" name="Day Shift" fill="#1D4E89" radius={[4, 4, 0, 0]} />
-                          <Bar dataKey="night" name="Night Shift" fill="#B45309" radius={[4, 4, 0, 0]} />
-                        </>
-                      ) : (
-                        <Bar dataKey="value" fill="#1D4E89" radius={[4, 4, 0, 0]} />
-                      )}
-                    </BarChart>
-                  </ResponsiveContainer>
+                <div className="space-y-3">
+                  {(() => {
+                    const dual = response.chartType === 'dual';
+                    const maxValue = Math.max(1, ...response.chartData.flatMap((item) => dual ? [Number(item.day) || 0, Number(item.night) || 0] : [Number(item.value) || 0]));
+                    return (
+                      <>
+                        {dual && <div className="flex gap-4 text-[11px] text-[#6B7076]"><span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-[#1D4E89]" /> Day shift</span><span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-[#B45309]" /> Night shift</span></div>}
+                        <div className="space-y-3">
+                          {response.chartData.map((item) => {
+                            const values = dual ? [{ key: 'day', label: 'Day', color: '#1D4E89' }, { key: 'night', label: 'Night', color: '#B45309' }] : [{ key: 'value', label: '', color: '#1D4E89' }];
+                            return <div key={item.name} className="grid grid-cols-[76px_minmax(0,1fr)] gap-2 items-center text-[11px]">
+                              <span className="font-medium text-[#454A50] truncate">{item.name}</span>
+                              <div className="space-y-1.5">
+                                {values.map((v) => {
+                                  const amount = Number(item[v.key]) || 0;
+                                  return <div key={v.key} className="flex items-center gap-2"><div className="h-3 flex-1 rounded bg-[#F0EFEA] overflow-hidden"><div className="h-full rounded" style={{ width: `${Math.max(0, amount / maxValue * 100)}%`, background: v.color }} /></div><span className="w-[94px] text-right font-mono-tech text-[#454A50]">{amount.toLocaleString('en-IN')}</span></div>;
+                                })}
+                              </div>
+                            </div>;
+                          })}
+                        </div>
+                      </>
+                    );
+                  })()}
                 </div>
               </div>
             )}
@@ -105,7 +114,7 @@ export default function MultiAgentCopilotView({ proposals = [], agentRuns = [], 
             <Bot className="w-4 h-4 text-[#1D4E89]" />
             <h3 className="text-sm font-semibold text-[#141619]">Multi-Agent Action Proposals</h3>
           </div>
-          {proposals.slice(0, 4).map((p) => (
+          {displayProposals.map((p) => (
             <div key={p.id} className="p-3 rounded-lg border border-[#DFDDD4] bg-[#FAF9F6] space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-mono-tech text-[10px] font-semibold text-[#1D4E89]">{p.agent}</span>
