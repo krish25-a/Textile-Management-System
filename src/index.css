@@ -356,9 +356,16 @@
   background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(104,222,212,.12) 23px,transparent 24px);
   mask-image:linear-gradient(135deg,black,transparent 75%);
 }
-.loomscape-app .iso-stage { filter:drop-shadow(0 28px 24px rgba(0,0,0,.35)); }
-.loomscape-app .iso-machine { filter:drop-shadow(0 8px 12px rgba(0,0,0,.28)); }
-.loomscape-app .iso-machine:hover { filter:drop-shadow(0 0 13px rgba(98,223,213,.3)); }
+/* Preserve the actual 3D faces. CSS filter creates a flattening
+   compositing layer on preserve-3d elements in several browsers. */
+.loomscape-app .iso-stage,
+.loomscape-app .iso-machine {
+  transform-style: preserve-3d !important;
+  filter: none !important;
+}
+.loomscape-app .iso-machine:hover {
+  filter: none !important;
+}
 .loomscape-app .vastra-topbar + .md\\:hidden { background:#102231!important;border-color:rgba(103,215,208,.16)!important; }
 .loomscape-app .vastra-topbar + .md\\:hidden button { background:#1a3040!important;color:#b9cbd1!important;border-color:#31505d!important; }
 .loomscape-app .vastra-topbar + .md\\:hidden button.bg-\\[\\#1D4E89\\] { background:#167c83!important;color:white!important; }
