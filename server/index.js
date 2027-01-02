@@ -402,16 +402,39 @@ app.post('/api/supervisors', async (req, res) => {
 });
 
 app.get('/api/machines', (_req, res) => res.json(loadDb().machines));
+app.post('/api/machines', (req, res) => {
+  const db = loadDb();
+  const name = String(req.body?.name || '').trim();
+  const type = req.body?.type === 'Rapier' ? 'Rapier' : 'Airjet';
+  const targetPicks = Number(req.body?.targetPicks) || 180000;
+  const ratePer1000Picks = Number(req.body?.ratePer1000Picks) || (type === 'Rapier' ? 0.85 : 0.9);
+  if (name.length < 2 || name.length > 80) return res.status(400).json({ error: 'Enter a machine name (2–80 characters).' });
+  if (targetPicks < 50000 || targetPicks > 300000) return res.status(400).json({ error: 'Target picks must be between 50,000 and 300,000.' });
+  if (ratePer1000Picks <= 0 || ratePer1000Picks > 100) return res.status(400).json({ error: 'Enter a valid payroll rate per 1,000 picks.' });
+  const nextNumber = db.machines.reduce((max, m) => Math.max(max, Number(String(m.id).match(/Loom\\s+(\\d+)/i)?.[1] || 0)), 0) + 1;
+  const machine = {
+    id: `Loom ${nextNumber}`, name, type, targetPicks, maxPicksPerShift: Math.round(targetPicks * 1.1),
+    dayLimit: targetPicks, nightLimit: targetPicks, ratePer1000Picks,
+    status: 'idle', healthScore: 100, row: Math.floor(db.machines.length / 3), col: db.machines.length % 3,
+    createdAt: new Date().toISOString().slice(0, 10)
+  };
+  db.machines.push(machine);
+  saveDb(db);
+  res.status(201).json(machine);
+});
 app.get('/api/logs', (_req, res) => res.json(loadDb().pickLogs));
 app.post('/api/logs', (req, res) => {
   const db = loadDb();
   const { date, machineId, workerId, picks, meters, downtimeMin, notes } = req.body || {};
-  const worker = db.workers.find((w) => w.id === workerId);
+  const worker = db.workers.find((w) => w.id === workerId && w.active !== false);
+  if (!worker) return res.status(400).json({ error: 'Select an active worker before submitting the shift log.' });
+  if (!['Day', 'Night'].includes(req.body?.shift)) return res.status(400).json({ error: 'Select Day or Night shift.' });
+  if (!db.machines.some((m) => m.id === machineId)) return res.status(400).json({ error: 'Select a valid machine.' });
   const logMeters = Number(meters) || Math.round((Number(picks) || 0) / 240);
   const log = {
     id: `LOG-${110 + db.pickLogs.length}`,
     date: date || new Date().toISOString().slice(0, 10),
-    shift: (req.user.role === 'supervisor' ? req.user.shift : req.body.shift) || 'Day',
+    shift: req.body.shift === 'Night' ? 'Night' : 'Day',
     machineId: machineId || 'Loom 1',
     workerId: worker?.id || workerId,
     workerName: worker?.name || req.body.workerName || 'Worker',
@@ -434,7 +457,6 @@ app.post('/api/logs', (req, res) => {
     const rm = order ? db.rawMaterials.find((r) => r.id === order.materialId) : db.rawMaterials[0];
     if (order && rm) {
       const kgUsed = Math.round(((order.gsm * (order.width * 0.0254)) / 1000) * logMeters * 1.05);
-      rm.assignedKg += kgUsed;
       const leftKg = rm.boughtKg - rm.assignedKg;
       if (leftKg < 500) {
         db.actionProposals.unshift({
@@ -442,7 +464,7 @@ app.post('/api/logs', (req, res) => {
           agent: 'Inventory Agent',
           severity: 'warning',
           title: `Low stock alert: ${rm.name}`,
-          reason: `Auto-deducted ${kgUsed} kg for ${logMeters}m on ${order.id}. Only ${Math.max(0, leftKg)} kg left (below 500 kg reorder level).`,
+          reason: `Estimated ${kgUsed} kg yarn consumption for ${logMeters}m on ${order.id}. Only ${Math.max(0, leftKg)} kg unallocated in this stock lot (below 500 kg reorder level).`,
           machineId: log.machineId,
           status: 'pending',
           createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
