@@ -122,32 +122,31 @@ export function computeMaintenanceStatus(db) {
   const NIGHT_LIMIT = 190000;
 
   return db.machines.map((m) => {
-    const logs = db.pickLogs.filter((l) => l.machineId === m.id);
-    const belowLimitLogs = logs.filter((l) => {
-      const limit = l.shift === 'Night' ? NIGHT_LIMIT : DAY_LIMIT;
-      return l.picks < limit;
-    });
-
-    const avgPicks = logs.length > 0 ? Math.round(logs.reduce((s, l) => s + l.picks, 0) / logs.length) : 0;
-    const avgDowntime = logs.length > 0 ? Math.round(logs.reduce((s, l) => s + l.downtimeMin, 0) / logs.length) : 0;
-
+    // Maintenance reflects recent operating condition, not the entire historical lifetime.
+    const logs = db.pickLogs
+      .filter((l) => l.machineId === m.id)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)))
+      .slice(0, 10);
+    const belowLimitLogs = logs.filter((l) => Number(l.picks) < (l.shift === 'Night' ? NIGHT_LIMIT : DAY_LIMIT));
+    const avgPicks = logs.length ? Math.round(logs.reduce((s, l) => s + Number(l.picks || 0), 0) / logs.length) : 0;
+    const avgDowntime = logs.length ? Math.round(logs.reduce((s, l) => s + Number(l.downtimeMin || 0), 0) / logs.length) : 0;
+    const belowCount = belowLimitLogs.length;
     let status = 'Healthy';
-    let recommendation = 'Operating within target picks range.';
-    if (belowLimitLogs.length >= 2) {
+    let recommendation = 'Recent output is within operating limits. Continue routine preventive maintenance.';
+    if (belowCount >= 6 || (belowCount >= 4 && avgDowntime >= 40)) {
       status = 'Maintenance Required';
-      recommendation = `Continuously below base limit (${DAY_LIMIT.toLocaleString('en-IN')} Day / ${NIGHT_LIMIT.toLocaleString('en-IN')} Night) across ${belowLimitLogs.length} shifts. Inspect bearings, reed beam & weft tension immediately.`;
-    } else if (belowLimitLogs.length === 1) {
+      recommendation = `Recent performance: ${belowCount}/${logs.length} shifts below the ${DAY_LIMIT.toLocaleString('en-IN')} Day / ${NIGHT_LIMIT.toLocaleString('en-IN')} Night limit, with ${avgDowntime} min average downtime. Inspect bearings, reed beam and weft tension.`;
+    } else if (belowCount >= 2 || avgDowntime >= 30) {
       status = 'Check Machine';
-      recommendation = '1 shift fell below base limit. Monitor next shift closely.';
+      recommendation = `Monitor closely: ${belowCount}/${logs.length} recent shifts below limit and ${avgDowntime} min average downtime.`;
     }
-
     return {
       machineId: m.id,
       machineName: m.name,
       type: m.type,
       healthScore: m.healthScore,
       shiftsLogged: logs.length,
-      belowLimitCount: belowLimitLogs.length,
+      belowLimitCount: belowCount,
       avgPicks,
       avgDowntime,
       dayLimit: DAY_LIMIT,
