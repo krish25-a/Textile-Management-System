@@ -1142,3 +1142,20 @@ html body .aether-app .raw-price-advice-message {
   line-height:1.65!important;
   font-weight:600!important;
 }
+
+
+/* Sales & Profit — retain the existing layout while using the Soft Mist Blue palette. */
+html body .aether-app .sales-profit-view .card-3d {
+  border-color:#C8D5E0!important;
+}
+html body .aether-app .sales-profit-view table thead {
+  background:#E8EEF3!important;
+  color:#263746!important;
+}
+html body .aether-app .sales-profit-view table thead th,
+html body .aether-app .sales-profit-view table tbody td {
+  border-color:#C8D5E0!important;
+}
+html body .aether-app .sales-profit-view .card-3d table tbody tr:hover {
+  background:#F1F5F8!important;
+}
