@@ -12,7 +12,7 @@ export default function SalesProfitView() {
   }, [period]);
 
   return (
-    <div className="space-y-5">
+    <div className="sales-profit-view space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-[#1D4E89]" />
