@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Factory, Lock, Mail, ArrowRight, ShieldCheck, Users, Eye, EyeOff, UserPlus, X } from 'lucide-react';
 import { api } from '../api.js';
+import AetherExperience from './AetherExperience.jsx';
 
 export default function LoginPage({ onLogin }) {
   const [accountType, setAccountType] = useState('owner');
@@ -41,6 +42,7 @@ export default function LoginPage({ onLogin }) {
 
   return (
     <main className="vastra-login loomscape-login min-h-screen relative flex items-center justify-center px-4 py-10">
+      <AetherExperience section="floor" />
       <div className="vastra-login-grid" aria-hidden="true" />
       <div className="vastra-login-card relative z-10 w-full max-w-[460px] overflow-hidden">
         <div className="vastra-login-brand">
