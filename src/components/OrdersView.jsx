@@ -43,7 +43,7 @@ export default function OrdersView() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="orders-view space-y-5">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <form onSubmit={runCheck} className="lg:col-span-6 card-3d p-5 space-y-3 text-xs">
           <div className="flex items-center gap-2 pb-3 border-b border-[#ECEAE3]">
@@ -83,11 +83,11 @@ export default function OrdersView() {
           </div>
         </form>
 
-        <div className="lg:col-span-6 card-3d p-5 space-y-4">
-          <div className="text-xs font-mono-tech uppercase tracking-wider text-[#6B7076]">AI Order Agent Verdict</div>
+        <div className="lg:col-span-6 card-3d order-agent-verdict p-5 space-y-4">
+          <div className="order-agent-heading text-xs font-mono-tech uppercase tracking-wider text-[#6B7076]">AI Order Agent Verdict</div>
           {check ? (
             <>
-              <div className={`p-4 rounded-lg border flex items-center gap-3 ${
+              <div className={`order-agent-decision p-4 rounded-lg border flex items-center gap-3 ${
                 check.verdict === 'ACCEPT'
                   ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                   : check.verdict === 'RISK'
@@ -96,14 +96,14 @@ export default function OrdersView() {
               }`}>
                 {check.verdict === 'ACCEPT' ? <CheckCircle2 className="w-6 h-6 shrink-0" /> : check.verdict === 'RISK' ? <AlertTriangle className="w-6 h-6 shrink-0" /> : <XCircle className="w-6 h-6 shrink-0" />}
                 <div>
-                  <div className="text-base font-bold">{check.verdict === 'ACCEPT' ? 'PRODUCTION POSSIBLE — ACCEPT ORDER' : check.verdict === 'RISK' ? 'ACCEPT WITH RISK' : 'DO NOT TAKE THIS ORDER'}</div>
-                  <div className="text-xs mt-0.5">Est. Profit: <strong>₹{check.estProfit.toLocaleString('en-IN')}</strong> ({check.marginPct}% margin)</div>
+                  <div className="order-agent-decision-title text-base font-bold">{check.verdict === 'ACCEPT' ? 'PRODUCTION POSSIBLE — ACCEPT ORDER' : check.verdict === 'RISK' ? 'ACCEPT WITH RISK' : 'DO NOT TAKE THIS ORDER'}</div>
+                  <div className="order-agent-profit text-xs mt-0.5">Est. Profit: <strong>₹{check.estProfit.toLocaleString('en-IN')}</strong> ({check.marginPct}% margin)</div>
                 </div>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                <div className="p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                  <div className="text-[#6B7076]">Yarn Need</div>
-                  <div className="font-mono-tech font-bold">{check.requiredKg} kg</div>
+                <div className="order-agent-metric-tile p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
+                  <div className="order-agent-metric-label text-[#6B7076]">Yarn Need</div>
+                  <div className="order-agent-metric-value font-mono-tech font-bold">{check.requiredKg} kg</div>
                 </div>
                 <div className="p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
                   <div className="text-[#6B7076]">Yarn Left</div>
@@ -118,11 +118,11 @@ export default function OrdersView() {
                   <div className="font-mono-tech font-bold">{check.daysUntilDeadline}d</div>
                 </div>
               </div>
-              <ul className="space-y-1.5 text-xs text-[#454A50] list-disc pl-4">
+              <ul className="order-agent-reasons space-y-1.5 text-xs text-[#454A50] list-disc pl-4">
                 {check.reasons.map((r, i) => <li key={i}>{r}</li>)}
               </ul>
             </>
-          ) : <div className="text-xs text-[#6B7076]">Run check to evaluate order feasibility.</div>}
+          ) : <div className="order-agent-empty text-xs text-[#6B7076]">Run check to evaluate order feasibility.</div>}
         </div>
       </div>
 
