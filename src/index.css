@@ -1022,33 +1022,42 @@
 }
 
 
-/* HARD OVERRIDE: Tailwind text utilities were winning in several nested views.
-   Higher-specificity app-scoped selectors force every actual text node to white. */
-html body .aether-app,
-html body .aether-app *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not([data-keep-status-color]) {
+/* FINAL GLOBAL CONTRAST FIX
+   Both authenticated shells must be covered: owner (.aether-app) and
+   supervisor (.aether-supervisor). Keep the existing page/3D animations intact. */
+html body :is(.aether-app,.aether-supervisor),
+html body :is(.aether-app,.aether-supervisor) *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not([data-keep-status-color]) {
   color:#ffffff!important;
 }
-html body .aether-app table,
-html body .aether-app table thead,
-html body .aether-app table tbody,
-html body .aether-app table tr,
-html body .aether-app table th,
-html body .aether-app table td,
-html body .aether-app table th *,
-html body .aether-app table td * {
+html body :is(.aether-app,.aether-supervisor) svg text {
+  fill:#ffffff!important;
+}
+html body :is(.aether-app,.aether-supervisor) table,
+html body :is(.aether-app,.aether-supervisor) table thead,
+html body :is(.aether-app,.aether-supervisor) table tbody,
+html body :is(.aether-app,.aether-supervisor) table tr,
+html body :is(.aether-app,.aether-supervisor) table th,
+html body :is(.aether-app,.aether-supervisor) table td,
+html body :is(.aether-app,.aether-supervisor) table th *,
+html body :is(.aether-app,.aether-supervisor) table td * {
   color:#ffffff!important;
 }
-html body .aether-app input,
-html body .aether-app textarea,
-html body .aether-app select,
-html body .aether-app option,
-html body .aether-app button {
+html body :is(.aether-app,.aether-supervisor) input,
+html body :is(.aether-app,.aether-supervisor) textarea,
+html body :is(.aether-app,.aether-supervisor) select,
+html body :is(.aether-app,.aether-supervisor) option,
+html body :is(.aether-app,.aether-supervisor) button {
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
-html body .aether-app input::placeholder,
-html body .aether-app textarea::placeholder {
+html body :is(.aether-app,.aether-supervisor) input::placeholder,
+html body :is(.aether-app,.aether-supervisor) textarea::placeholder {
   color:#ded5df!important;
   -webkit-text-fill-color:#ded5df!important;
   opacity:1!important;
+}
+/* Prevent white/light cards from remaining behind forced white text. */
+html body :is(.aether-app,.aether-supervisor) :is(.bg-white,.bg-gray-50,.bg-slate-50) {
+  background-color:#302338!important;
+  border-color:rgba(232,145,180,.24)!important;
 }
