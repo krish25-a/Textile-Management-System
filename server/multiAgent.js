@@ -201,6 +201,40 @@ export function runAgenticCopilot(question, db) {
     };
   });
 
+  if (q.includes('stock') || q.includes('material') || q.includes('yarn') || q.includes('inventory')) {
+    const rows = db.rawMaterials.map((r) => ({ ...r, leftKg: Math.max(0, Number(r.boughtKg || 0) - Number(r.assignedKg || 0)) }));
+    const bought = rows.reduce((sum, r) => sum + Number(r.boughtKg || 0), 0);
+    const assigned = rows.reduce((sum, r) => sum + Number(r.assignedKg || 0), 0);
+    const left = rows.reduce((sum, r) => sum + r.leftKg, 0);
+    const low = rows.filter((r) => r.leftKg < 500);
+    return {
+      queryPlan: ['Read current raw-material ledger', 'Calculate bought minus assigned for each stock lot', 'Identify lots below the 500 kg reorder threshold'],
+      answer: 'Across ' + rows.length + ' stock lots, total bought is ' + bought.toLocaleString('en-IN') + ' kg, assigned/consumed is ' + assigned.toLocaleString('en-IN') + ' kg, and available is ' + left.toLocaleString('en-IN') + ' kg. ' + (low.length ? 'Reorder review needed for: ' + low.map((r) => r.name + ' (' + r.leftKg.toLocaleString('en-IN') + ' kg left)').join('; ') : 'No stock lot is below the 500 kg reorder threshold.'),
+      chartType: 'bar',
+      chartTitle: 'Available Raw Material by Stock Lot (kg)',
+      chartData: rows.map((r) => ({ name: r.name + ' ' + r.id, value: r.leftKg })),
+      highlightMachines: []
+    };
+  }
+
+  if (q.includes('worker') || q.includes('employee') || q.includes('who produced') || q.includes('top performer')) {
+    const ranked = computeSmartPayroll(db).workers.map((w) => ({
+      name: w.workerName,
+      value: w.totalPicks,
+      shifts: w.shiftsWorked,
+      salary: w.grossSalary
+    })).sort((a, b) => b.value - a.value);
+    const top = ranked[0];
+    return {
+      queryPlan: ['Join production logs to registered workers', 'Aggregate picks and shift counts per worker', 'Rank workers by recorded production'],
+      answer: top ? 'Top recorded worker is ' + top.name + ' with ' + top.value.toLocaleString('en-IN') + ' picks across ' + top.shifts + ' shifts and gross accrued salary ₹' + top.salary.toLocaleString('en-IN') + '. The ranking uses all currently stored logs.' : 'No worker production logs are available yet.',
+      chartType: 'bar',
+      chartTitle: 'Total Picks by Worker',
+      chartData: ranked.map((w) => ({ name: w.name, value: w.value })),
+      highlightMachines: []
+    };
+  }
+
   if (q.includes('maint') || q.includes('service') || q.includes('repair') || q.includes('health')) {
     const DAY_LIMIT = 180000;
     const NIGHT_LIMIT = 190000;
