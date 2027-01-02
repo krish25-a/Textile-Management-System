@@ -1116,3 +1116,29 @@ html body .aether-supervisor .card-3d [class*="bg-[#E8EEF3]"] * {
   color:#263746!important;
   -webkit-text-fill-color:#263746!important;
 }
+
+
+/* Raw Material — readable Soft Mist Blue AI purchase advice panel. */
+html body .aether-app .raw-price-advice,
+html body .aether-app .raw-price-advice * {
+  color:#263746!important;
+  -webkit-text-fill-color:#263746!important;
+}
+html body .aether-app .raw-price-advice {
+  background:#E8EEF3!important;
+  background-color:#E8EEF3!important;
+  border:1px solid #AFC2D2!important;
+  border-left:4px solid #477A9E!important;
+  box-shadow:0 8px 22px rgba(20,48,70,.12)!important;
+}
+html body .aether-app .raw-price-advice-title {
+  color:#173B57!important;
+  font-weight:850!important;
+  letter-spacing:.045em;
+}
+html body .aether-app .raw-price-advice-message {
+  color:#263746!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+  font-weight:600!important;
+}
