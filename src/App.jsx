@@ -28,7 +28,6 @@ import ShiftReportView from './components/ShiftReportView.jsx';
 import SmartPayrollView from './components/SmartPayrollView.jsx';
 import DirectoryView from './components/DirectoryView.jsx';
 import MultiAgentCopilotView from './components/MultiAgentCopilotView.jsx';
-import AetherExperience from './components/AetherExperience.jsx';
 
 const OWNER_NAV = [
   { id: 'floor', label: 'Dashboard', icon: Layers },
@@ -114,7 +113,7 @@ export default function App() {
   }
 
   return (
-    <div className="vastra-app loomscape-app aether-app min-h-screen flex text-[#141619]">
+    <div className="vastra-app min-h-screen flex text-[#141619]">
       <AetherExperience section={tab} />
       <aside className="vastra-sidebar hidden md:flex w-[248px] shrink-0 flex-col bg-[#111317] text-[#E6E4DD] border-r border-[#24282E]">
         <div className="px-5 py-5 border-b border-[#24282E] flex items-center gap-2.5">
