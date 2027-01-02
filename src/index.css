@@ -1086,3 +1086,33 @@ html body :is(.aether-app,.aether-supervisor) :is(
 ) * {
   color:#263746!important;
 }
+
+
+/* FINAL SOFT MIST BLUE OVERRIDE
+   Higher-specificity correction for earlier Aether contrast rules that were
+   forcing pale status panels back to green or forcing white text onto them. */
+html body .aether-app .card-3d [class*="bg-emerald-50"],
+html body .aether-app .card-3d [class*="bg-green-50"],
+html body .aether-app .card-3d [class*="bg-teal-50"],
+html body .aether-app .card-3d [class*="bg-[#E8EEF3]"],
+html body .aether-supervisor .card-3d [class*="bg-emerald-50"],
+html body .aether-supervisor .card-3d [class*="bg-green-50"],
+html body .aether-supervisor .card-3d [class*="bg-teal-50"],
+html body .aether-supervisor .card-3d [class*="bg-[#E8EEF3]"] {
+  background:#E8EEF3!important;
+  background-color:#E8EEF3!important;
+  border-color:#C8D5E0!important;
+  color:#263746!important;
+  -webkit-text-fill-color:#263746!important;
+}
+html body .aether-app .card-3d [class*="bg-emerald-50"] *,
+html body .aether-app .card-3d [class*="bg-green-50"] *,
+html body .aether-app .card-3d [class*="bg-teal-50"] *,
+html body .aether-app .card-3d [class*="bg-[#E8EEF3]"] *,
+html body .aether-supervisor .card-3d [class*="bg-emerald-50"] *,
+html body .aether-supervisor .card-3d [class*="bg-green-50"] *,
+html body .aether-supervisor .card-3d [class*="bg-teal-50"] *,
+html body .aether-supervisor .card-3d [class*="bg-[#E8EEF3]"] * {
+  color:#263746!important;
+  -webkit-text-fill-color:#263746!important;
+}
