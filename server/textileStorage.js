@@ -10,7 +10,7 @@ try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch { /* read-only host *
 
 function createSeedData() {
   return {
-    demoDataRevision: 3,
+    demoDataRevision: 4,
     owner: { id: 'owner', name: 'Factory Owner', email: 'owner@vastra.local', password: 'owner123', role: 'owner' },
     supervisors: [
       { id: 'sup-1', name: 'Rajesh Sharma', email: 'rajesh@vastra.local', password: 'sup123', shift: 'Day', phone: '+91 98250 11201', active: true, createdAt: '2026-12-01' },
@@ -40,13 +40,13 @@ function createSeedData() {
     ],
     orders: [
       { id: 'Order 1', buyer: 'Arvind Retail', fabric: 'Cotton Poplin', meters: 3500, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-08', materialId: 'RM-1', requiredKg: 811, status: 'completed', completedDate: '2026-12-28', verdict: 'ACCEPT' },
-      { id: 'Order 2', buyer: 'Shahi Exports', fabric: 'Oxford Shirting', meters: 3500, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-10', materialId: 'RM-2', requiredKg: 811, status: 'completed', completedDate: '2026-12-30', verdict: 'ACCEPT' },
-      { id: 'Order 3', buyer: 'Raymond Workwear', fabric: 'Twill Canvas', meters: 3500, gsm: 160, width: 58, pricePerMeter: 100, deadline: '2027-01-12', materialId: 'RM-3', requiredKg: 866, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
-      { id: 'Order 4', buyer: 'Surat Textile House', fabric: 'Cotton Satin', meters: 3500, gsm: 140, width: 58, pricePerMeter: 100, deadline: '2027-01-15', materialId: 'RM-4', requiredKg: 757, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 2', buyer: 'Shahi Exports', fabric: 'Oxford Shirting', meters: 3500, gsm: 150, width: 58, pricePerMeter: 99, deadline: '2027-01-10', materialId: 'RM-2', requiredKg: 811, status: 'completed', completedDate: '2026-12-30', verdict: 'ACCEPT' },
+      { id: 'Order 3', buyer: 'Raymond Workwear', fabric: 'Twill Canvas', meters: 3500, gsm: 160, width: 58, pricePerMeter: 101, deadline: '2027-01-12', materialId: 'RM-3', requiredKg: 866, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 4', buyer: 'Surat Textile House', fabric: 'Cotton Satin', meters: 3500, gsm: 140, width: 58, pricePerMeter: 92, deadline: '2027-01-15', materialId: 'RM-4', requiredKg: 757, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
       { id: 'Order 5', buyer: 'K P Textiles', fabric: 'Cotton Drill', meters: 3250, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-18', materialId: 'RM-1', requiredKg: 753, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
-      { id: 'Order 6', buyer: 'Arihant Fabrics', fabric: 'Poplin Shirting', meters: 3250, gsm: 145, width: 58, pricePerMeter: 100, deadline: '2027-01-20', materialId: 'RM-2', requiredKg: 728, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
-      { id: 'Order 7', buyer: 'Shreeji Exports', fabric: 'Cotton Twill', meters: 3000, gsm: 155, width: 58, pricePerMeter: 100, deadline: '2027-01-22', materialId: 'RM-3', requiredKg: 722, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
-      { id: 'Order 8', buyer: 'Narmada Textiles', fabric: 'Plain Weave Cotton', meters: 3000, gsm: 145, width: 58, pricePerMeter: 100, deadline: '2027-01-25', materialId: 'RM-4', requiredKg: 672, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' }
+      { id: 'Order 6', buyer: 'Arihant Fabrics', fabric: 'Poplin Shirting', meters: 3250, gsm: 145, width: 58, pricePerMeter: 96, deadline: '2027-01-20', materialId: 'RM-2', requiredKg: 728, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 7', buyer: 'Shreeji Exports', fabric: 'Cotton Twill', meters: 3000, gsm: 155, width: 58, pricePerMeter: 99, deadline: '2027-01-22', materialId: 'RM-3', requiredKg: 722, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 8', buyer: 'Narmada Textiles', fabric: 'Plain Weave Cotton', meters: 3000, gsm: 145, width: 58, pricePerMeter: 95, deadline: '2027-01-25', materialId: 'RM-4', requiredKg: 672, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' }
     ],
     tasks: [
       { id: 'Task 1', orderId: 'Order 1', title: 'Arvind Retail — Cotton Poplin', machineId: 'Loom 1', targetMeters: 3500, completedMeters: 3500, status: 'ended', startedAt: '2026-12-18', endedAt: '2026-12-28' },
@@ -153,7 +153,7 @@ function reconcileMaterialAssignments(db) {
 }
 
 function migrateDemoData(db) {
-  if (Number(db.demoDataRevision || 0) >= 3) return false;
+  if (Number(db.demoDataRevision || 0) >= 4) return false;
   const seed = createSeedData();
   const seededIds = (prefix, count) => new Set(Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`));
   const seededOrderIds = seededIds('Order ', 12);
@@ -170,7 +170,7 @@ function migrateDemoData(db) {
   db.orders = [...seed.orders, ...(db.orders || []).filter((o) => !seededOrderIds.has(o.id))];
   db.tasks = [...seed.tasks, ...(db.tasks || []).filter((t) => !seededTaskIds.has(t.id))];
   db.pickLogs = [...seed.pickLogs, ...(db.pickLogs || []).filter((log) => !seededLogIds.has(log.id))];
-  db.demoDataRevision = 3;
+  db.demoDataRevision = 4;
   return true;
 }
 
