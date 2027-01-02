@@ -431,3 +431,154 @@
  .loomscape-app .iso-viewport { min-height:380px; }
  .loomscape-app .vastra-topbar { padding-left:16px!important;padding-right:16px!important; }
 }
+
+
+/* AETHER LOOM — immersive textile intelligence edition (preview branch only) */
+.aether-app {
+  --aether-bg:#100b13; --aether-panel:#1b1420; --aether-panel2:#251a29;
+  --aether-rose:#ef6b9a; --aether-coral:#ff9c83; --aether-lilac:#b9a0ed;
+  position:relative; isolation:isolate; color:#f7eff4!important;
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(143,42,91,.34),transparent 35%),
+    radial-gradient(ellipse at 12% 78%,rgba(90,46,112,.23),transparent 40%),
+    linear-gradient(145deg,#100b13 0%,#17101b 48%,#0c0a12 100%)!important;
+}
+.aether-app:before {
+  content:""; position:fixed; z-index:-2; inset:0; pointer-events:none; opacity:.2;
+  background-image:linear-gradient(rgba(246,130,172,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(246,130,172,.1) 1px,transparent 1px);
+  background-size:42px 42px; mask-image:radial-gradient(ellipse at 55% 40%,black,transparent 78%);
+}
+.aether-app:after {
+  content:""; position:fixed; z-index:-1; left:-12vw; bottom:-155px; width:124vw; height:310px;
+  border-radius:50% 50% 0 0 / 42% 42% 0 0;
+  background:
+    repeating-linear-gradient(112deg,transparent 0 17px,rgba(255,210,224,.12) 18px,transparent 20px),
+    radial-gradient(ellipse at 50% 0%,rgba(255,142,178,.62),rgba(128,39,89,.5) 32%,rgba(52,24,55,.2) 68%,transparent 76%),
+    linear-gradient(110deg,#35152e,#8a3159 42%,#3c1c42 72%,#1a1225);
+  box-shadow:0 -18px 70px rgba(218,74,132,.14), inset 0 14px 30px rgba(255,205,222,.1);
+  transform:perspective(700px) rotateX(54deg) rotateZ(-2deg);
+  transform-origin:bottom center; animation:aetherSilk 16s ease-in-out infinite alternate;
+  pointer-events:none; opacity:.58;
+}
+@keyframes aetherSilk {
+  0% { transform:perspective(700px) rotateX(54deg) rotateZ(-2deg) translate3d(-2%,0,0) scaleY(.92); }
+  50% { transform:perspective(700px) rotateX(48deg) rotateZ(1deg) translate3d(1%,-18px,0) scaleY(1.04); }
+  100% { transform:perspective(700px) rotateX(56deg) rotateZ(3deg) translate3d(2%,-8px,0) scaleY(.98); }
+}
+.aether-app .vastra-sidebar {
+  width:270px!important; background:linear-gradient(180deg,#110c14,#1b111c 58%,#100b14)!important;
+  border-right:1px solid rgba(239,107,154,.2)!important; box-shadow:18px 0 50px rgba(0,0,0,.26);
+}
+.aether-app .vastra-sidebar > div:first-child {
+  min-height:86px; border-color:rgba(239,107,154,.17)!important;
+  background:linear-gradient(120deg,rgba(150,51,91,.2),transparent 78%);
+}
+.aether-app .vastra-sidebar > div:first-child > div:first-child {
+  width:44px;height:44px;border-radius:14px!important;
+  background:linear-gradient(145deg,#f17ba2,#8d315f)!important;
+  box-shadow:0 8px 26px rgba(221,74,130,.28),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.aether-app .vastra-sidebar nav { padding:18px 12px!important; }
+.aether-app .vastra-sidebar nav button {
+  min-height:45px;margin:4px 0;border-radius:12px!important;color:#b9aab7!important;
+  transition:background .25s ease,transform .25s ease,box-shadow .25s ease!important;
+}
+.aether-app .vastra-sidebar nav button:hover {
+  color:#fff!important;background:rgba(223,91,144,.13)!important;transform:translateX(4px);
+}
+.aether-app .vastra-sidebar nav button.bg-\\[\\#1D4E89\\] {
+  color:#fff!important;background:linear-gradient(105deg,rgba(164,52,102,.5),rgba(89,42,88,.35))!important;
+  border:1px solid rgba(255,143,184,.25);box-shadow:inset 3px 0 #ff8eb7,0 8px 22px rgba(0,0,0,.18)!important;
+}
+.aether-app .vastra-sidebar nav button svg { color:#f08aaf; }
+.aether-app .vastra-sidebar > div:last-child { border-color:rgba(239,107,154,.16)!important; }
+.aether-app .vastra-sidebar > div:last-child button { background:#2b1a2a!important;border:1px solid rgba(239,107,154,.2); }
+.aether-app .vastra-topbar {
+  position:relative;overflow:hidden;min-height:82px;color:#fff!important;
+  background:rgba(19,13,22,.82)!important;border-bottom:1px solid rgba(239,107,154,.18)!important;
+  box-shadow:0 14px 42px rgba(0,0,0,.22);backdrop-filter:blur(18px);
+}
+.aether-app .vastra-topbar:after {
+  content:"";position:absolute;right:20%;top:-110px;width:280px;height:210px;border-radius:50%;
+  border:1px solid rgba(239,107,154,.18);transform:rotate(-22deg);
+  box-shadow:0 0 0 18px rgba(239,107,154,.035),0 0 0 42px rgba(239,107,154,.02);pointer-events:none;
+}
+.aether-app .vastra-topbar h1 { color:#fff!important;font-size:18px;letter-spacing:-.025em; }
+.aether-app .vastra-topbar p { color:#c1aeba!important; }
+.aether-app .vastra-topbar button {
+  position:relative;z-index:1;border-radius:10px!important;color:#f9edf3!important;
+  background:rgba(53,31,49,.9)!important;border:1px solid rgba(239,150,181,.22)!important;
+}
+.aether-app .vastra-topbar button:first-child {
+  background:linear-gradient(110deg,#a63d6a,#d65d83)!important;border-color:rgba(255,184,205,.35)!important;
+  color:white!important;box-shadow:0 7px 22px rgba(188,56,111,.24);
+}
+.aether-app main { position:relative;z-index:0; }
+.aether-app .card-3d {
+  position:relative;overflow:hidden;color:#f7eff4!important;
+  background:linear-gradient(145deg,rgba(39,27,43,.97),rgba(25,18,30,.97))!important;
+  border:1px solid rgba(225,139,171,.2)!important;border-radius:18px!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(14px);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease!important;
+}
+.aether-app .card-3d:before {
+  content:"";position:absolute;left:22px;right:22px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,150,190,.55),transparent);pointer-events:none;
+}
+.aether-app .card-3d:hover {
+  transform:translateY(-4px) rotateX(.5deg)!important;border-color:rgba(255,143,184,.4)!important;
+  box-shadow:0 24px 52px rgba(0,0,0,.28),0 0 26px rgba(211,78,137,.08)!important;
+}
+.aether-app .card-3d :is(h1,h2,h3,h4,strong,th) { color:#fff5f8!important; }
+.aether-app .card-3d .text-\\[\\#6B7076\\],.aether-app .card-3d .text-\\[\\#454A50\\] { color:#c4afbd!important; }
+.aether-app .card-3d :is(p,td,label) { color:#e0d2dc; }
+.aether-app .card-3d input,.aether-app .card-3d select,.aether-app .card-3d textarea {
+  color:#fff4f8!important;background:#17101c!important;border-color:#58344d!important;
+}
+.aether-app .card-3d input::placeholder,.aether-app .card-3d textarea::placeholder { color:#987f90!important; }
+.aether-app .card-3d input:focus,.aether-app .card-3d select:focus,.aether-app .card-3d textarea:focus {
+  border-color:#f08aaf!important;box-shadow:0 0 0 3px rgba(240,138,175,.14)!important;
+}
+.aether-app .card-3d table thead { background:#2b1b2c!important;color:#d9b7c8!important; }
+.aether-app .card-3d table tbody tr { border-color:rgba(224,153,181,.14)!important; }
+.aether-app .card-3d table tbody tr:hover { background:rgba(215,91,143,.1)!important; }
+.aether-app .card-3d .bg-\\[\\#F7F6F2\\],.aether-app .card-3d .bg-\\[\\#F4F3EF\\] { background:#2b1b2c!important; }
+.aether-app .card-3d .border-\\[\\#ECEAE3\\],.aether-app .card-3d .border-\\[\\#DFDDD4\\] { border-color:rgba(224,153,181,.16)!important; }
+.aether-app .card-3d .text-emerald-700 { color:#79e0b5!important; }
+.aether-app .card-3d .text-\\[\\#1D4E89\\] { color:#f18caf!important; }
+.aether-app .card-3d button { border-radius:10px; }
+.aether-app .iso-viewport {
+  min-height:490px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#6d3156 0%,#321b38 38%,#150f1d 78%)!important;
+  border:1px solid rgba(255,143,184,.28);
+  box-shadow:0 28px 70px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.aether-app .iso-viewport:before {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;
+  background:repeating-linear-gradient(125deg,transparent 0 22px,rgba(255,195,218,.12) 23px,transparent 24px);
+  mask-image:linear-gradient(135deg,black,transparent 75%);
+}
+.aether-app .iso-stage { filter:drop-shadow(0 30px 26px rgba(0,0,0,.4)); }
+.aether-app .iso-machine { filter:drop-shadow(0 9px 14px rgba(0,0,0,.32)); }
+.aether-app .iso-machine:hover { filter:drop-shadow(0 0 15px rgba(255,143,184,.35)); }
+.aether-app button:focus-visible { outline:2px solid #ff9abd!important;outline-offset:3px; }
+.aether-app .vastra-topbar + .md\\:hidden { background:#1b1220!important;border-color:rgba(239,107,154,.18)!important; }
+.aether-app .vastra-topbar + .md\\:hidden button { background:#2b1b2c!important;color:#e8d5df!important;border-color:#57364b!important; }
+.aether-app .vastra-topbar + .md\\:hidden button.bg-\\[\\#1D4E89\\] { background:#a63d6a!important;color:white!important; }
+.aether-app .vastra-login { background:radial-gradient(ellipse at 80% 10%,rgba(167,56,105,.25),transparent 40%),#100b13!important; }
+.aether-app .vastra-login-card { background:#211624!important;border-color:rgba(239,107,154,.24)!important;color:#fff!important; }
+.aether-app .vastra-login-brand { background:linear-gradient(115deg,#170e19,#39203a 70%,#592640)!important; }
+.aether-app .vastra-brand-mark { background:linear-gradient(145deg,#f17ba2,#8d315f)!important; }
+.aether-app .vastra-role-tab { color:#c8adbc!important; }
+.aether-app .vastra-role-tab.active { background:#a63d6a!important;color:#fff!important; }
+.aether-app .vastra-login-input-wrap { background:#170f1b!important;border-color:#57364b!important;color:#d69ab2!important; }
+.aether-app .vastra-login-input-wrap input { color:#fff!important; }
+.aether-app .vastra-login-submit { background:linear-gradient(105deg,#a63d6a,#d65d83)!important; }
+.aether-supervisor { background:radial-gradient(ellipse at 80% 0%,rgba(167,56,105,.22),transparent 38%),linear-gradient(145deg,#100b13,#211426 60%,#100b13)!important;color:#f8eff4!important; }
+.aether-supervisor header { background:rgba(19,13,22,.92)!important;border-bottom:1px solid rgba(239,107,154,.2); }
+.aether-supervisor header > div > div:first-child { background:linear-gradient(145deg,#f17ba2,#8d315f)!important; }
+@media (prefers-reduced-motion:reduce) {
+  .aether-app:after { animation:none; }
+  .aether-app .card-3d,.aether-app .vastra-sidebar nav button { transition:none!important; }
+}
