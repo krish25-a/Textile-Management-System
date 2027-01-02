@@ -46,7 +46,7 @@ export default function MaintenanceView() {
                 <div className="maintenance-metric-label text-[#6B7076]">Avg Picks</div>
                 <div className="maintenance-metric-value font-mono-tech font-bold">{m.avgPicks.toLocaleString('en-IN')}</div>
               </div>
-              <div className="p-2 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
+              <div className="maintenance-metric-tile p-2 rounded border">
                 <div className="text-[#6B7076]">Health Score</div>
                 <div className="font-mono-tech font-bold">{m.healthScore}%</div>
               </div>
