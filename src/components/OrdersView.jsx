@@ -105,7 +105,7 @@ export default function OrdersView() {
                   <div className="order-agent-metric-label text-[#6B7076]">Yarn Need</div>
                   <div className="order-agent-metric-value font-mono-tech font-bold">{check.requiredKg} kg</div>
                 </div>
-                <div className="p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
+                <div className="order-agent-metric-tile p-2.5 rounded border">
                   <div className="text-[#6B7076]">Yarn Left</div>
                   <div className="font-mono-tech font-bold">{check.totalLeftKg} kg</div>
                 </div>
