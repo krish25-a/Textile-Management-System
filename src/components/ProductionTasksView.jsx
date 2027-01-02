@@ -31,7 +31,7 @@ export default function ProductionTasksView() {
           <strong className="text-[#141619]">Live Production Tasks:</strong> Only <strong>one task runs at a time</strong>. Meters entered by supervisors are live-added to the running task automatically.
         </span>
         <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-emerald-700 shrink-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> LIVE
+          <span className="w-2 h-2 rounded-full bg-[#E8EEF3]0 animate-pulse" /> LIVE
         </span>
       </div>
 
@@ -63,7 +63,7 @@ export default function ProductionTasksView() {
                     ? 'bg-blue-50 text-blue-800 border-blue-200'
                     : isPending
                     ? 'bg-amber-50 text-amber-800 border-amber-200'
-                    : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : 'bg-[#E8EEF3] text-[#263746] border-[#C8D5E0]'
                 }`}>
                   {isRunning ? 'Running' : isPending ? 'Pending' : 'Completed'}
                 </span>
