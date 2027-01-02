@@ -1159,3 +1159,88 @@ html body .aether-app .sales-profit-view table tbody td {
 html body .aether-app .sales-profit-view .card-3d table tbody tr:hover {
   background:#F1F5F8!important;
 }
+
+
+/* SOFT MIST BLUE — final theme override for the owner and supervisor surfaces.
+   Palette: mist #E8EEF3, border #C8D5E0, ink #263746, accent #477DA8.
+   Keeps the existing component layout, 3D loom geometry and entrance animations. */
+.vastra-app.aether-app {
+  color:#263746!important;
+  background:radial-gradient(ellipse at 82% 4%,rgba(116,157,190,.18),transparent 36%),linear-gradient(145deg,#E8EEF3 0%,#F3F7FA 58%,#E4ECF2 100%)!important;
+}
+.vastra-app.aether-app:before {
+  opacity:.18!important;
+  background-image:linear-gradient(rgba(71,125,168,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(71,125,168,.09) 1px,transparent 1px)!important;
+}
+.vastra-app.aether-app:after { opacity:0!important; }
+.vastra-app.aether-app .vastra-sidebar {
+  background:linear-gradient(180deg,#263746,#304B61 62%,#223443)!important;
+  border-right:1px solid #C8D5E0!important;color:#F4F8FB!important;
+}
+.vastra-app.aether-app .vastra-sidebar > div:first-child { background:rgba(116,157,190,.12)!important;border-color:rgba(220,234,244,.18)!important; }
+.vastra-app.aether-app .vastra-sidebar > div:first-child > div:first-child { background:linear-gradient(145deg,#6F9DBE,#477DA8)!important; }
+.vastra-app.aether-app .vastra-sidebar nav button { color:#D4E0E8!important; }
+.vastra-app.aether-app .vastra-sidebar nav button:hover { color:#fff!important;background:rgba(190,216,235,.14)!important; }
+.vastra-app.aether-app .vastra-sidebar nav button.bg-\\[\\#1D4E89\\] {
+  color:#fff!important;background:linear-gradient(105deg,#477DA8,#365F80)!important;
+  border:1px solid rgba(220,237,249,.28)!important;box-shadow:inset 3px 0 #B9D5E8,0 6px 18px rgba(15,35,52,.16)!important;
+}
+.vastra-app.aether-app .vastra-sidebar nav button svg { color:#B9D5E8!important; }
+.vastra-app.aether-app .vastra-sidebar > div:last-child { border-color:rgba(220,234,244,.18)!important; }
+.vastra-app.aether-app .vastra-sidebar > div:last-child button { background:#3B566B!important;border-color:#6C879B!important; }
+.vastra-app.aether-app .vastra-topbar {
+  color:#263746!important;background:rgba(248,251,253,.96)!important;
+  border-bottom:1px solid #C8D5E0!important;box-shadow:0 5px 20px rgba(38,55,70,.07)!important;
+}
+.vastra-app.aether-app .vastra-topbar:after { border-color:rgba(71,125,168,.12)!important;box-shadow:0 0 0 18px rgba(71,125,168,.025),0 0 0 42px rgba(71,125,168,.018)!important; }
+.vastra-app.aether-app .vastra-topbar h1 { color:#263746!important; }
+.vastra-app.aether-app .vastra-topbar p { color:#64798A!important; }
+.vastra-app.aether-app .vastra-topbar button {
+  color:#31495D!important;background:#E8EEF3!important;border-color:#C8D5E0!important;
+}
+.vastra-app.aether-app .vastra-topbar button:first-child { color:#fff!important;background:#477DA8!important;border-color:#477DA8!important; }
+.vastra-app.aether-app main { color:#263746!important; }
+.vastra-app.aether-app .card-3d {
+  color:#263746!important;background:linear-gradient(145deg,#FFFFFF,#F5F9FC)!important;
+  border:1px solid #C8D5E0!important;border-radius:16px!important;
+  box-shadow:0 8px 24px rgba(38,55,70,.07),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.vastra-app.aether-app .card-3d:before { background:linear-gradient(90deg,transparent,rgba(71,125,168,.24),transparent)!important; }
+.vastra-app.aether-app .card-3d:hover { border-color:#9FB8CC!important;box-shadow:0 14px 30px rgba(38,55,70,.11)!important; }
+.vastra-app.aether-app .card-3d :is(h1,h2,h3,h4,strong,th) { color:#263746!important; }
+.vastra-app.aether-app .card-3d :is(p,td,label,span,div) { color:inherit; }
+.vastra-app.aether-app .card-3d .text-\\[\\#6B7076\\],.vastra-app.aether-app .card-3d .text-\\[\\#454A50\\] { color:#607587!important; }
+.vastra-app.aether-app .card-3d input,.vastra-app.aether-app .card-3d select,.vastra-app.aether-app .card-3d textarea {
+  color:#263746!important;background:#FFFFFF!important;border-color:#C8D5E0!important;
+}
+.vastra-app.aether-app .card-3d input::placeholder,.vastra-app.aether-app .card-3d textarea::placeholder { color:#8295A4!important; }
+.vastra-app.aether-app .card-3d input:focus,.vastra-app.aether-app .card-3d select:focus,.vastra-app.aether-app .card-3d textarea:focus {
+  border-color:#477DA8!important;box-shadow:0 0 0 3px rgba(71,125,168,.13)!important;
+}
+.vastra-app.aether-app .card-3d table thead { background:#DCE7EF!important;color:#40596D!important; }
+.vastra-app.aether-app .card-3d table thead th { color:#40596D!important; }
+.vastra-app.aether-app .card-3d table tbody tr { border-color:#D8E2E9!important; }
+.vastra-app.aether-app .card-3d table tbody tr:hover { background:#EDF3F7!important; }
+.vastra-app.aether-app .card-3d .bg-\\[\\#F7F6F2\\],.vastra-app.aether-app .card-3d .bg-\\[\\#F4F3EF\\] { background:#E8EEF3!important;color:#263746!important; }
+.vastra-app.aether-app .card-3d .text-\\[\\#1D4E89\\] { color:#477DA8!important; }
+.vastra-app.aether-app .iso-viewport {
+  background:radial-gradient(ellipse at 50% 38%,#D8E7F0 0%,#AFC8D9 40%,#6F8FA7 82%)!important;
+  border:1px solid #A9C0D0!important;box-shadow:0 18px 40px rgba(38,55,70,.13),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+.vastra-app.aether-app .iso-viewport:before { opacity:.16!important;background:repeating-linear-gradient(125deg,transparent 0 22px,rgba(255,255,255,.22) 23px,transparent 24px)!important; }
+.vastra-app.aether-app button:focus-visible { outline:2px solid #477DA8!important; }
+.vastra-app.aether-app .vastra-topbar + .md\\:hidden { background:#F8FBFD!important;border-color:#C8D5E0!important; }
+.vastra-app.aether-app .vastra-topbar + .md\\:hidden button { color:#40596D!important;background:#E8EEF3!important;border-color:#C8D5E0!important; }
+.vastra-app.aether-app .vastra-topbar + .md\\:hidden button.bg-\\[\\#1D4E89\\] { color:#fff!important;background:#477DA8!important; }
+.loomscape-supervisor.aether-supervisor {
+  color:#263746!important;background:linear-gradient(145deg,#E8EEF3,#F3F7FA 60%,#E4ECF2)!important;
+}
+.loomscape-supervisor.aether-supervisor header { background:#263746!important;border-bottom:1px solid #C8D5E0!important; }
+.loomscape-supervisor.aether-supervisor header > div > div:first-child { background:#477DA8!important; }
+.loomscape-supervisor.aether-supervisor .card-3d {
+  color:#263746!important;background:linear-gradient(145deg,#FFFFFF,#F5F9FC)!important;border:1px solid #C8D5E0!important;
+}
+.loomscape-supervisor.aether-supervisor .card-3d :is(h2,h3,strong,th,p,label,span,td) { color:#263746!important; }
+.loomscape-supervisor.aether-supervisor .card-3d input,.loomscape-supervisor.aether-supervisor .card-3d select { color:#263746!important;background:#fff!important;border-color:#C8D5E0!important; }
+.loomscape-supervisor.aether-supervisor .card-3d thead { background:#DCE7EF!important;color:#40596D!important; }
+.loomscape-supervisor.aether-supervisor .card-3d button[type=submit] { background:#477DA8!important;color:#fff!important; }
