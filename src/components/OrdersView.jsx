@@ -69,7 +69,7 @@ export default function OrdersView() {
               <input type="number" value={form.pricePerMeter} onChange={(e) => setForm({ ...form, pricePerMeter: Number(e.target.value) })} className="w-full px-3 py-2 font-mono-tech border border-[#D4D1C7] rounded-md bg-white" />
             </div>
             <div>
-              <label className="text-[#6B7076]">Deadline</label>
+              <label className="loom-metric-label">Deadline</label>
               <input type="date" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} className="w-full px-3 py-2 border border-[#D4D1C7] rounded-md bg-white" />
             </div>
           </div>
@@ -101,16 +101,16 @@ export default function OrdersView() {
                 </div>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                <div className="p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                  <div className="text-[#6B7076]">Yarn Need</div>
-                  <div className="font-mono-tech font-bold">{check.requiredKg} kg</div>
+                <div className="loom-metric-tile p-2.5 rounded border">
+                  <div className="loom-metric-label">Yarn Need</div>
+                  <div className="loom-metric-value font-mono-tech font-bold">{check.requiredKg} kg</div>
                 </div>
                 <div className="p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                  <div className="text-[#6B7076]">Yarn Left</div>
+                  <div className="loom-metric-label">Yarn Left</div>
                   <div className="font-mono-tech font-bold">{check.totalLeftKg} kg</div>
                 </div>
                 <div className="p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
-                  <div className="text-[#6B7076]">Days Need</div>
+                  <div className="loom-metric-label">Days Need</div>
                   <div className="font-mono-tech font-bold">{check.daysNeeded}d</div>
                 </div>
                 <div className="p-2.5 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
