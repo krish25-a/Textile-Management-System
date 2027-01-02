@@ -119,16 +119,45 @@ async function bridge(action, data) {
   return result;
 }
 
+function reconcileMaterialAssignments(db) {
+  if (!Array.isArray(db.rawMaterials) || !Array.isArray(db.orders)) return;
+  const before = db.rawMaterials.map((r) => Number(r.assignedKg || 0));
+  db.rawMaterials.forEach((r) => { r.assignedKg = 0; });
+  const orders = [...db.orders].sort((a, b) =>
+    String(a.createdAt || a.deadline || a.id).localeCompare(String(b.createdAt || b.deadline || b.id))
+  );
+  for (const order of orders) {
+    let remaining = Math.max(0, Number(order.requiredKg) || 0);
+    const source = db.rawMaterials.find((r) => r.id === order.materialId);
+    if (!source || remaining === 0) continue;
+    const lots = db.rawMaterials
+      .filter((r) => String(r.name).trim().toLowerCase() === String(source.name).trim().toLowerCase())
+      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+    for (const lot of lots) {
+      const available = Math.max(0, Number(lot.boughtKg || 0) - Number(lot.assignedKg || 0));
+      const allocated = Math.min(available, remaining);
+      lot.assignedKg += allocated;
+      remaining -= allocated;
+      if (remaining <= 0) break;
+    }
+    order.materialShortKg = remaining;
+  }
+  return db.rawMaterials.some((r, i) => before[i] !== Number(r.assignedKg || 0));
+}
+
 export async function initDb(token) {
   accessToken = token;
   const result = await bridge("getDb");
   if (result.data) {
     cache = result.data;
+    const changed = reconcileMaterialAssignments(cache);
+    if (changed) await bridge("saveDb", cache);
     return;
   }
   cache = createSeedData();
   delete cache.owner?.password;
   cache.supervisors = (cache.supervisors || []).filter((s) => !s.password);
+  reconcileMaterialAssignments(cache);
   await bridge("saveDb", cache);
 }
 
