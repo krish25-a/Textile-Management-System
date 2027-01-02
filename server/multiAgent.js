@@ -120,7 +120,7 @@ export function computeSmartPayroll(db) {
 
   const workers = db.workers.map((w) => {
     const logs = db.pickLogs
-      .filter((l) => l.workerId === w.id || l.workerName.toLowerCase() === w.name.toLowerCase())
+      .filter((l) => l.workerId === w.id || String(l.workerName || '').toLowerCase() === String(w.name || '').toLowerCase())
       .map((l) => {
         const machine = db.machines.find((m) => m.id === l.machineId);
         const rate = machine?.ratePer1000Picks || 0.9;
@@ -260,15 +260,19 @@ export function runAgenticCopilot(question, db) {
   }
 
   if (q.includes('night') || q.includes('day') || q.includes('shift') || q.includes('compare')) {
-    const totalDay = machineStats.reduce((s, m) => s + m.dayPicks, 0);
-    const totalNight = machineStats.reduce((s, m) => s + m.nightPicks, 0);
+    const totalDay = machineStats.reduce((s, item) => s + item.dayPicks, 0);
+    const totalNight = machineStats.reduce((s, item) => s + item.nightPicks, 0);
+    const strongestDay = [...machineStats].filter((item) => item.dayPicks > 0).sort((a, b) => b.dayPicks - a.dayPicks)[0];
+    const weakestNight = [...machineStats].filter((item) => item.nightPicks > 0).sort((a, b) => a.nightPicks - b.nightPicks)[0];
+    const difference = totalDay - totalNight;
+    const direction = difference === 0 ? 'equal output' : difference > 0 ? 'higher Day-shift output' : 'higher Night-shift output';
     return {
-      queryPlan: ['Partition pickLogs by shift (Day / Night)', 'Group sums by machineId', 'Compute shift variance'],
-      answer: `Day shift produced ${totalDay.toLocaleString('en-IN')} total picks vs. Night shift ${totalNight.toLocaleString('en-IN')} picks. Loom 4 accounts for the largest Night-shift drop.`,
+      queryPlan: ['Read actual supervisor pick logs', 'Partition entries into Day and Night shifts', 'Aggregate by machine and compare totals'],
+      answer: 'Across ' + db.pickLogs.length + ' logged shifts, Day produced ' + totalDay.toLocaleString('en-IN') + ' picks and Night produced ' + totalNight.toLocaleString('en-IN') + ' picks. This represents ' + direction + ' by ' + Math.abs(difference).toLocaleString('en-IN') + ' picks. ' + (strongestDay ? strongestDay.name + ' has the highest Day total (' + strongestDay.dayPicks.toLocaleString('en-IN') + '). ' : 'No Day-shift entries are available. ') + (weakestNight ? weakestNight.name + ' has the lowest non-zero Night total (' + weakestNight.nightPicks.toLocaleString('en-IN') + ').' : 'No Night-shift entries are available.'),
       chartType: 'dual',
-      chartTitle: 'Day vs. Night Shift Picks by Machine',
-      chartData: machineStats.map((m) => ({ name: m.name, day: m.dayPicks, night: m.nightPicks })),
-      highlightMachines: ['Loom 4']
+      chartTitle: 'Actual Day vs. Night Shift Picks by Machine',
+      chartData: machineStats.map((item) => ({ name: item.name, day: item.dayPicks, night: item.nightPicks })),
+      highlightMachines: [weakestNight?.name].filter(Boolean)
     };
   }
 
