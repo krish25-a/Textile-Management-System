@@ -9,7 +9,13 @@ export default function SmartPayrollView() {
   const [savingPay, setSavingPay] = useState(false);
 
   const load = () => api.getPayroll().then(setData).catch(() => {});
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    const timer = window.setInterval(load, 5000);
+    const refreshOnFocus = () => load();
+    window.addEventListener('focus', refreshOnFocus);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refreshOnFocus); };
+  }, []);
 
   const handleRecordPayment = async (e) => {
     e.preventDefault();
