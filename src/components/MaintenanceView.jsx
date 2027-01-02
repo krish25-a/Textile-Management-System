@@ -50,11 +50,11 @@ export default function MaintenanceView() {
                 <div className="text-[#6B7076]">Health Score</div>
                 <div className="font-mono-tech font-bold">{m.healthScore}%</div>
               </div>
-              <div className="p-2 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
+              <div className="maintenance-metric-tile p-2 rounded border">
                 <div className="text-[#6B7076]">Below Limit</div>
                 <div className="font-mono-tech font-bold">{m.belowLimitCount} / {m.shiftsLogged}</div>
               </div>
-              <div className="p-2 rounded bg-[#F7F6F2] border border-[#E5E3DA]">
+              <div className="maintenance-metric-tile p-2 rounded border">
                 <div className="text-[#6B7076]">Avg Downtime</div>
                 <div className="font-mono-tech font-bold">{m.avgDowntime}m</div>
               </div>
