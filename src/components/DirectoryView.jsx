@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { UserPlus, Users, Shield, KeyRound, Trash2, Settings2, PlusCircle } from 'lucide-react';
+import { UserPlus, Users, Shield, KeyRound, Trash2, Settings2, PlusCircle, Cog } from 'lucide-react';
 import { api } from '../api.js';
 
 export default function DirectoryView() {
   const [workers, setWorkers] = useState([]);
   const [ratings, setRatings] = useState({});
   const [supervisors, setSupervisors] = useState([]);
+  const [machines, setMachines] = useState([]);
+  const [newMachine, setNewMachine] = useState({ name: '', type: 'Airjet', targetPicks: '180000', ratePer1000Picks: '0.9' });
+  const [machineMessage, setMachineMessage] = useState('');
   const [settings, setSettings] = useState({ dayBasePicks: 180000, dayBonusPer10k: 30, nightBasePicks: 190000, nightBonusPer10k: 35 });
   const [ruleShift, setRuleShift] = useState('Day');
   const [savedSetting, setSavedSetting] = useState(false);
@@ -17,9 +20,10 @@ export default function DirectoryView() {
   const [visiblePasswords, setVisiblePasswords] = useState({});
 
   const load = async () => {
-    const [w, s, cfg, shadow] = await Promise.all([api.getWorkers(), api.getSupervisors(), api.getSettings(), api.getShadowOwner()]);
+    const [w, s, cfg, shadow, m] = await Promise.all([api.getWorkers(), api.getSupervisors(), api.getSettings(), api.getShadowOwner(), api.getMachines()]);
     setWorkers(w);
     setSupervisors(s);
+    setMachines(m);
     setSettings(cfg);
     const rMap = {};
     (shadow.workerRatings || []).forEach((r) => { rMap[r.workerId] = r; });
@@ -36,6 +40,15 @@ export default function DirectoryView() {
     setCreatedCreds(sup);
     setVisiblePasswords((current) => ({ ...current, [sup.id]: sup.password }));
     setNewSup({ name: '', shift: 'Day', phone: '' });
+    await load();
+  };
+
+  const handleAddMachine = async (e) => {
+    e.preventDefault();
+    if (!newMachine.name.trim()) return;
+    const created = await api.addMachine({ ...newMachine, targetPicks: Number(newMachine.targetPicks), ratePer1000Picks: Number(newMachine.ratePer1000Picks) });
+    setMachineMessage(`${created.id} added successfully.`);
+    setNewMachine({ name: '', type: 'Airjet', targetPicks: '180000', ratePer1000Picks: '0.9' });
     await load();
   };
 
@@ -160,6 +173,21 @@ export default function DirectoryView() {
           </button>
         </div>
       </form>
+
+      <div className="card-3d p-5 space-y-4">
+        <div className="flex items-center gap-2 pb-3 border-b border-[#ECEAE3]">
+          <Cog className="w-4 h-4 text-[#1D4E89]" />
+          <div><h2 className="text-sm font-semibold">Machine Register</h2><p className="text-xs text-[#6B7076]">Add looms to production, shift logging and the factory floor.</p></div>
+        </div>
+        <form onSubmit={handleAddMachine} className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+          <input required minLength="2" value={newMachine.name} onChange={(e) => setNewMachine({ ...newMachine, name: e.target.value })} placeholder="Machine name (e.g. Airjet Loom 7)" className="px-3 py-2 border border-[#D4D1C7] rounded-md bg-white" />
+          <select value={newMachine.type} onChange={(e) => setNewMachine({ ...newMachine, type: e.target.value })} className="px-3 py-2 border border-[#D4D1C7] rounded-md bg-white"><option>Airjet</option><option>Rapier</option></select>
+          <input type="number" min="50000" max="300000" value={newMachine.targetPicks} onChange={(e) => setNewMachine({ ...newMachine, targetPicks: e.target.value })} placeholder="Target picks" className="px-3 py-2 border border-[#D4D1C7] rounded-md bg-white" />
+          <button type="submit" className="px-3 py-2 rounded-md bg-[#1D4E89] text-white font-semibold">Add Machine</button>
+        </form>
+        {machineMessage && <p className="text-xs text-emerald-700">{machineMessage}</p>}
+        <div className="flex flex-wrap gap-2 text-xs">{machines.map((m) => <span key={m.id} className="rounded-md border border-[#DFDDD4] px-3 py-2 bg-[#FAF9F6]"><strong>{m.id}</strong> · {m.name} · {m.status}</span>)}</div>
+      </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         {/* Supervisors */}
