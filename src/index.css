@@ -716,3 +716,47 @@
 .vastra-app .iso-machine:hover { transform:translateZ(14px)!important; }
 .vastra-app:before,.vastra-app:after { animation:none!important; }
 .aether-scene-layer { display:none!important; }
+
+
+/* Aether preview: force readable foregrounds inside light inset panels.
+   The outer cards stay dark; only their explicitly light data surfaces switch to dark text. */
+.aether-app .card-3d [class*="bg-[#F7F6F2]"],
+.aether-app .card-3d [class*="bg-[#FAF9F6]"],
+.aether-app .card-3d [class*="bg-[#F4F3EF]"],
+.aether-app .card-3d [class*="bg-white"] {
+  background:#f7f6f2!important;
+  color:#18212a!important;
+  border-color:#dedbd2!important;
+}
+.aether-app .card-3d [class*="bg-[#F7F6F2]"] *,
+.aether-app .card-3d [class*="bg-[#FAF9F6]"] *,
+.aether-app .card-3d [class*="bg-[#F4F3EF]"] *,
+.aether-app .card-3d [class*="bg-white"] * {
+  color:#18212a!important;
+}
+.aether-app .card-3d [class*="bg-emerald-50"] {
+  background:#dcfce7!important;color:#166534!important;border-color:#bbf7d0!important;
+}
+.aether-app .card-3d [class*="bg-emerald-50"] * { color:#166534!important; }
+.aether-app .card-3d [class*="bg-amber-50"] {
+  background:#fef3c7!important;color:#92400e!important;border-color:#fde68a!important;
+}
+.aether-app .card-3d [class*="bg-amber-50"] * { color:#92400e!important; }
+.aether-app .card-3d [class*="bg-red-50"] {
+  background:#fee2e2!important;color:#991b1b!important;border-color:#fecaca!important;
+}
+.aether-app .card-3d [class*="bg-red-50"] * { color:#991b1b!important; }
+.aether-app .card-3d [class*="bg-blue-50"] {
+  background:#dbeafe!important;color:#1e40af!important;border-color:#bfdbfe!important;
+}
+.aether-app .card-3d [class*="bg-blue-50"] * { color:#1e40af!important; }
+
+/* The loom twin remains manually rotated/zoomed; no ambient bobbing. */
+.aether-app .iso-stage,
+.aether-app .iso-machine,
+.aether-app .iso-machine-selected,
+.aether-app .shuttle-beam::after {
+  animation:none!important;
+}
+.aether-app .iso-machine { transition:transform .2s ease!important; }
+.aether-app .iso-machine:hover { transform:translateZ(14px)!important; }
