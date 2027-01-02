@@ -1061,3 +1061,28 @@ html body :is(.aether-app,.aether-supervisor) :is(.bg-white,.bg-gray-50,.bg-slat
   background-color:#302338!important;
   border-color:rgba(232,145,180,.24)!important;
 }
+
+
+/* SOFT MIST BLUE PALETTE — replace pale green UI surfaces on the Aether edition.
+   Keep semantic status colours on dark/strong badges and preserve all layout/motion. */
+html body :is(.aether-app,.aether-supervisor) :is(
+  [class*="bg-emerald-50"],
+  [class*="bg-green-50"],
+  [class*="bg-teal-50"],
+  [class*="bg-[#E8F5E9]"],
+  [class*="bg-[#E6F4EA]"]
+) {
+  background:#E8EEF3!important;
+  background-color:#E8EEF3!important;
+  border-color:#C8D5E0!important;
+  color:#263746!important;
+}
+html body :is(.aether-app,.aether-supervisor) :is(
+  [class*="bg-emerald-50"],
+  [class*="bg-green-50"],
+  [class*="bg-teal-50"],
+  [class*="bg-[#E8F5E9]"],
+  [class*="bg-[#E6F4EA]"]
+) * {
+  color:#263746!important;
+}
