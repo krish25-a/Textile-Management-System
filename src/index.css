@@ -760,3 +760,74 @@
 }
 .aether-app .iso-machine { transition:transform .2s ease!important; }
 .aether-app .iso-machine:hover { transform:translateZ(14px)!important; }
+
+
+/* AETHER READABILITY PATCH: replace the pale inset tiles with deep teal surfaces.
+   Attribute selectors intentionally catch Tailwind arbitrary-value class names. */
+.aether-app .card-3d [class*="bg-white"],
+.aether-app .card-3d [class*="bg-[#FAF9F6]"],
+.aether-app .card-3d [class*="bg-[#F7F6F2]"],
+.aether-app .card-3d [class*="bg-[#F4F3EF]"],
+.aether-app .card-3d [class*="bg-[#F0EFEA]"] {
+  background:#263746!important;
+  background-color:#263746!important;
+  color:#f3f7fa!important;
+  border-color:#486071!important;
+}
+.aether-app .card-3d [class*="bg-white"] *,
+.aether-app .card-3d [class*="bg-[#FAF9F6]"] *,
+.aether-app .card-3d [class*="bg-[#F7F6F2]"] *,
+.aether-app .card-3d [class*="bg-[#F4F3EF]"] *,
+.aether-app .card-3d [class*="bg-[#F0EFEA]"] * {
+  color:#f3f7fa!important;
+}
+.aether-app .card-3d [class*="text-[#141619]"],
+.aether-app .card-3d [class*="text-[#454A50]"],
+.aether-app .card-3d [class*="text-[#6B7076]"] {
+  color:#d4e0e8!important;
+}
+.aether-app .card-3d [class*="bg-emerald-50"] { background:#164b42!important;color:#a7f3d0!important;border-color:#287a68!important; }
+.aether-app .card-3d [class*="bg-amber-50"] { background:#55401e!important;color:#fde68a!important;border-color:#8b6b32!important; }
+.aether-app .card-3d [class*="bg-red-50"] { background:#542b34!important;color:#fecdd3!important;border-color:#854453!important; }
+.aether-app .card-3d [class*="bg-blue-50"] { background:#203f61!important;color:#bfdbfe!important;border-color:#35648e!important; }
+
+/* Make the named four-agent register unmistakable, independent of proposal data. */
+.aether-app .agent-register-card { background:linear-gradient(145deg,#203747,#172a38)!important;border:1px solid #496879!important;color:#f4f8fb!important; }
+.aether-app .agent-register-card .agent-name { color:#7ee4dc!important;font-weight:800!important;letter-spacing:.025em; }
+.aether-app .agent-register-card .agent-description { color:#d6e2e9!important; }
+.aether-app .agent-register-card .agent-status { color:#f8fafc!important; }
+
+/* Actual loom motion: moving shuttle light, cycling heddle bars, and a subtle
+   camera-stage drift. The 3D geometry and manual rotate/zoom controls stay intact. */
+.aether-app .iso-stage { animation:aetherLoomStage 8s ease-in-out infinite!important; }
+.aether-app .iso-machine { animation:aetherLoomPulse 4.8s ease-in-out infinite!important; }
+.aether-app .iso-machine:nth-child(2n) { animation-delay:-1.2s!important; }
+.aether-app .iso-machine:nth-child(3n) { animation-delay:-2.4s!important; }
+.aether-app .iso-machine .iso-face { position:relative;overflow:hidden; }
+.aether-app .iso-machine .iso-face:after {
+  content:"";position:absolute;left:-28%;right:-28%;top:48%;height:3px;
+  background:linear-gradient(90deg,transparent,#a7fff0 35%,#fff 50%,#a7fff0 65%,transparent);
+  box-shadow:0 0 9px #64e8db,0 0 20px rgba(100,232,219,.65);
+  transform:translateX(-75%) translateZ(3px);
+  animation:aetherShuttleRun 2.4s linear infinite;
+  pointer-events:none;
+}
+.aether-app .iso-machine:nth-child(2n) .iso-face:after { animation-delay:-.8s; }
+.aether-app .iso-machine:nth-child(3n) .iso-face:after { animation-delay:-1.6s; }
+@keyframes aetherLoomStage {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -7px; }
+}
+@keyframes aetherLoomPulse {
+  0%,100% { filter:drop-shadow(0 8px 12px rgba(0,0,0,.3)); }
+  50% { filter:drop-shadow(0 12px 18px rgba(53,210,199,.24)); }
+}
+@keyframes aetherShuttleRun {
+  0% { transform:translateX(-75%) translateZ(3px);opacity:.1; }
+  12% { opacity:1; }
+  88% { opacity:1; }
+  100% { transform:translateX(75%) translateZ(3px);opacity:.1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .aether-app .iso-stage,.aether-app .iso-machine,.aether-app .iso-machine .iso-face:after { animation:none!important; }
+}
