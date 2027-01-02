@@ -268,3 +268,263 @@
   background: #fffdfc !important;
   border-color: #e8e0e2 !important;
 }
+
+
+/* VastraOS burgundy-night theme restoration.
+   Scope this visual layer to the owner workspace; the 3D loom geometry and
+   its existing controls/animations are intentionally left untouched. */
+:root { color-scheme: dark; }
+.loomscape-app {
+  --vastra-ink:#f4edf1;
+  --vastra-muted:#b9aab4;
+  --vastra-panel:#211722;
+  --vastra-border:rgba(221,132,166,.22);
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  color:var(--vastra-ink)!important;
+  background:
+    radial-gradient(ellipse at 82% 8%,rgba(114,48,82,.34),transparent 34%),
+    radial-gradient(ellipse at 12% 72%,rgba(113,30,69,.30),transparent 38%),
+    linear-gradient(145deg,#10131d 0%,#17131e 48%,#10131c 100%)!important;
+}
+.loomscape-app:before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.52;
+  background:
+    radial-gradient(ellipse at 88% 45%,transparent 0 30%,rgba(191,54,105,.12) 30.2%,transparent 31.2%),
+    radial-gradient(ellipse at 18% 88%,transparent 0 34%,rgba(155,49,91,.13) 34.2%,transparent 35.2%),
+    repeating-linear-gradient(0deg,transparent 0 39px,rgba(206,132,164,.035) 40px,transparent 41px),
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(206,132,164,.035) 40px,transparent 41px);
+  mask-image:radial-gradient(ellipse at 55% 45%,black,transparent 86%);
+  animation:vastraAmbient 28s ease-in-out infinite alternate;
+}
+@keyframes vastraAmbient {
+  0% { transform:translate3d(-1%,0,0) scale(1); opacity:.34; }
+  100% { transform:translate3d(1%,1%,0) scale(1.035); opacity:.58; }
+}
+.loomscape-app main:before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  pointer-events:none;
+  right:-190px;
+  top:150px;
+  width:540px;
+  height:540px;
+  border-radius:50%;
+  border:1px solid rgba(201,91,132,.14);
+  box-shadow:0 0 0 30px rgba(201,91,132,.035),0 0 0 68px rgba(201,91,132,.025),0 0 0 112px rgba(201,91,132,.018);
+  animation:vastraOrbit 38s linear infinite;
+}
+@keyframes vastraOrbit { to { transform:rotate(360deg); } }
+
+.loomscape-app .vastra-sidebar {
+  background:linear-gradient(180deg,#0d111a 0%,#17131c 58%,#100f17 100%)!important;
+  border-right:1px solid rgba(198,103,140,.2)!important;
+  box-shadow:12px 0 46px rgba(0,0,0,.24);
+  color:#eadfe5!important;
+}
+.loomscape-app .vastra-sidebar > div:first-child {
+  background:linear-gradient(115deg,rgba(129,48,81,.22),transparent 78%);
+  border-color:rgba(201,119,151,.16)!important;
+}
+.loomscape-app .vastra-sidebar > div:first-child > div:first-child {
+  background:linear-gradient(145deg,#c45a83,#742744)!important;
+  box-shadow:0 7px 24px rgba(171,55,99,.25),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.loomscape-app .vastra-sidebar nav button {
+  color:#c0b2ba!important;
+  border-radius:11px!important;
+  transition:background .22s ease,color .22s ease,transform .22s ease!important;
+}
+.loomscape-app .vastra-sidebar nav button:hover {
+  color:#fff5f8!important;
+  background:rgba(142,55,88,.22)!important;
+  transform:translateX(2px);
+}
+.loomscape-app .vastra-sidebar nav button.bg-\\[\\#1D4E89\\] {
+  color:#fff!important;
+  background:linear-gradient(105deg,rgba(126,39,73,.92),rgba(91,35,62,.82))!important;
+  border:1px solid rgba(224,126,160,.28);
+  box-shadow:inset 3px 0 #e58cac,0 7px 22px rgba(0,0,0,.18)!important;
+}
+.loomscape-app .vastra-sidebar nav button svg { color:#e08bad!important; }
+.loomscape-app .vastra-sidebar > div:last-child { border-color:rgba(201,119,151,.16)!important; }
+.loomscape-app .vastra-sidebar > div:last-child button {
+  color:#f5eaf0!important;
+  background:#29202a!important;
+  border:1px solid rgba(201,119,151,.2);
+}
+
+.loomscape-app .vastra-topbar {
+  position:relative;
+  overflow:hidden;
+  background:rgba(17,17,26,.9)!important;
+  color:#f6edf2!important;
+  border-bottom:1px solid rgba(205,112,149,.2)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.22);
+  backdrop-filter:blur(18px);
+}
+.loomscape-app .vastra-topbar:after {
+  content:"";
+  position:absolute;
+  right:18%;
+  top:-100px;
+  width:280px;
+  height:190px;
+  border:1px solid rgba(207,112,151,.15);
+  border-radius:50%;
+  transform:rotate(-24deg);
+  box-shadow:0 0 0 18px rgba(207,112,151,.035),0 0 0 42px rgba(207,112,151,.022);
+  pointer-events:none;
+}
+.loomscape-app .vastra-topbar h1 { color:#fff5f8!important; }
+.loomscape-app .vastra-topbar p { color:#b5a4ae!important; }
+.loomscape-app .vastra-topbar button {
+  position:relative;
+  z-index:1;
+  color:#f1e7ec!important;
+  background:#28212b!important;
+  border:1px solid rgba(210,144,169,.2)!important;
+}
+.loomscape-app .vastra-topbar button:hover { background:#392633!important; }
+.loomscape-app .vastra-topbar button:first-child {
+  color:#fff!important;
+  background:linear-gradient(115deg,#9a365c,#c0527c)!important;
+  border-color:rgba(239,163,190,.34)!important;
+  box-shadow:0 6px 20px rgba(145,42,83,.28);
+}
+.loomscape-app .vastra-topbar + .md\\:hidden {
+  background:#15131d!important;
+  border-color:rgba(205,112,149,.18)!important;
+}
+.loomscape-app .vastra-topbar + .md\\:hidden button {
+  color:#cbbcc4!important;
+  background:#28202a!important;
+  border-color:rgba(210,144,169,.18)!important;
+}
+.loomscape-app .vastra-topbar + .md\\:hidden button.bg-\\[\\#1D4E89\\] {
+  color:white!important;
+  background:#963a60!important;
+}
+
+.loomscape-app .card-3d {
+  position:relative;
+  color:#eee4e9!important;
+  background:linear-gradient(145deg,rgba(37,25,39,.97),rgba(26,20,31,.98))!important;
+  border:1px solid rgba(207,122,157,.2)!important;
+  border-radius:17px!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(12px);
+}
+.loomscape-app .card-3d:before {
+  content:"";
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(226,135,169,.42),transparent);
+  pointer-events:none;
+}
+.loomscape-app .card-3d:hover {
+  transform:translateY(-2px)!important;
+  border-color:rgba(224,133,169,.34)!important;
+  box-shadow:0 20px 44px rgba(0,0,0,.25),0 0 24px rgba(160,55,98,.09)!important;
+}
+.loomscape-app .card-3d :is(h1,h2,h3,h4,strong,th) { color:#f8edf2!important; }
+.loomscape-app .card-3d :is(p,label) { color:#c1b2bb; }
+.loomscape-app .card-3d [class*="text-[#141619]"],
+.loomscape-app .card-3d [class*="text-[#454A50]"],
+.loomscape-app .card-3d [class*="text-[#6B7076]"] { color:#bcaeb7!important; }
+.loomscape-app .card-3d [class*="text-[#1D4E89]"] { color:#e58bad!important; }
+.loomscape-app .card-3d .text-emerald-700 { color:#72d8b2!important; }
+.loomscape-app .card-3d .text-amber-700,
+.loomscape-app .card-3d .text-amber-800 { color:#f0b36f!important; }
+.loomscape-app .card-3d input,
+.loomscape-app .card-3d select,
+.loomscape-app .card-3d textarea {
+  color:#f6edf2!important;
+  background:#17131d!important;
+  border-color:#59404f!important;
+}
+.loomscape-app .card-3d input::placeholder,
+.loomscape-app .card-3d textarea::placeholder { color:#9e8d98!important; }
+.loomscape-app .card-3d input:focus,
+.loomscape-app .card-3d select:focus,
+.loomscape-app .card-3d textarea:focus {
+  border-color:#c96b91!important;
+  box-shadow:0 0 0 3px rgba(201,107,145,.15)!important;
+}
+.loomscape-app .card-3d table thead {
+  background:#2b1d2b!important;
+  color:#d5c2cc!important;
+}
+.loomscape-app .card-3d table tbody tr { border-color:rgba(211,150,176,.13)!important; }
+.loomscape-app .card-3d table tbody tr:hover { background:rgba(153,54,93,.12)!important; }
+.loomscape-app .card-3d .bg-\\[\\#F7F6F2\\],
+.loomscape-app .card-3d .bg-\\[\\#F4F3EF\\],
+.loomscape-app .card-3d .bg-\\[\\#FAF9F6\\] {
+  background:#302331!important;
+  color:#f1e7ed!important;
+}
+.loomscape-app .card-3d .border-\\[\\#ECEAE3\\],
+.loomscape-app .card-3d .border-\\[\\#DFDDD4\\],
+.loomscape-app .card-3d .border-\\[\\#E5E3DA\\] {
+  border-color:rgba(211,150,176,.18)!important;
+}
+.loomscape-app .card-3d button:not(.recharts-wrapper button) {
+  border-radius:9px;
+  box-shadow:0 4px 14px rgba(0,0,0,.13);
+}
+.loomscape-app .card-3d button.bg-\\[\\#1D4E89\\] {
+  color:#fff!important;
+  background:linear-gradient(110deg,#8e3158,#b64c76)!important;
+}
+.loomscape-app .card-3d button.bg-\\[\\#F4F3EF\\],
+.loomscape-app .card-3d button.bg-white {
+  color:#29202a!important;
+  background:#f3edf0!important;
+}
+.loomscape-app .card-3d .loom-agent-name,
+.loomscape-app .card-3d .loom-agent-run-name {
+  color:#f09abb!important;
+  font-weight:700!important;
+}
+.loomscape-app .card-3d .loom-agent-run-status { color:#d7c5ce!important; }
+
+/* Keep the small white metric tiles white, but force every value/label to
+   a readable dark ink so blue utility text can never disappear on white. */
+.loomscape-app .card-3d .loom-metric-tile {
+  background:#fffdfc!important;
+  border-color:#eadde3!important;
+  color:#241b22!important;
+}
+.loomscape-app .card-3d .loom-metric-tile *,
+.loomscape-app .card-3d .loom-metric-tile [class*="text-[#1D4E89]"] {
+  color:#241b22!important;
+}
+.loomscape-app .card-3d .loom-metric-label { color:#62545c!important;font-weight:600!important; }
+.loomscape-app .card-3d .loom-metric-value { color:#171217!important;font-weight:750!important; }
+
+/* Recharts remain legible against the restored dark panels. */
+.loomscape-app .recharts-cartesian-axis-tick-value,
+.loomscape-app .recharts-legend-item-text { fill:#bbaeb7!important;color:#bbaeb7!important; }
+.loomscape-app .recharts-cartesian-grid line { stroke:rgba(220,194,207,.2)!important; }
+.loomscape-app .recharts-tooltip-wrapper .recharts-default-tooltip {
+  color:#241b22!important;
+  background:#fffafc!important;
+  border:1px solid #e8d9e0!important;
+}
+
+/* Preserve the current 3D loom model, perspective, controls and shuttle motion. */
+.loomscape-app .iso-stage,
+.loomscape-app .iso-machine { transform-style:preserve-3d!important; }
+@media (prefers-reduced-motion:reduce) {
+  .loomscape-app:before,.loomscape-app main:before { animation:none!important; }
+}
