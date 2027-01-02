@@ -212,24 +212,24 @@ export default function DirectoryView() {
           </form>
 
           {createdCreds && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950 space-y-3" role="status" aria-live="polite">
+            <div className="rounded-lg border border-[#C8D5E0] bg-[#E8EEF3] p-4 text-xs text-[#263746] space-y-3" role="status" aria-live="polite">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-1.5 font-semibold"><KeyRound className="h-4 w-4 text-emerald-700" /> Supervisor login created</div>
-                  <p className="mt-1 text-emerald-800">Save these credentials and share them securely. The password cannot be viewed again.</p>
+                  <p className="mt-1 text-[#263746]">Save these credentials and share them securely. The password cannot be viewed again.</p>
                 </div>
-                <button type="button" onClick={() => setCreatedCreds(null)} className="rounded px-2 py-1 text-emerald-800 hover:bg-emerald-100">Dismiss</button>
+                <button type="button" onClick={() => setCreatedCreds(null)} className="rounded px-2 py-1 text-[#263746] hover:bg-emerald-100">Dismiss</button>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
-                <div className="rounded-md border border-emerald-200 bg-white p-3">
+                <div className="rounded-md border border-[#C8D5E0] bg-white p-3">
                   <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">Login email</div>
                   <div className="break-all font-mono-tech font-semibold">{createdCreds.email}</div>
-                  <button type="button" onClick={() => navigator.clipboard?.writeText(createdCreds.email)} className="mt-2 font-semibold text-emerald-800 underline underline-offset-2">Copy email</button>
+                  <button type="button" onClick={() => navigator.clipboard?.writeText(createdCreds.email)} className="mt-2 font-semibold text-[#263746] underline underline-offset-2">Copy email</button>
                 </div>
-                <div className="rounded-md border border-emerald-200 bg-white p-3">
+                <div className="rounded-md border border-[#C8D5E0] bg-white p-3">
                   <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">Temporary password</div>
                   <div className="break-all font-mono-tech font-semibold">{createdCreds.password || 'Password was not returned — check the server response.'}</div>
-                  {createdCreds.password && <button type="button" onClick={() => navigator.clipboard?.writeText(createdCreds.password)} className="mt-2 font-semibold text-emerald-800 underline underline-offset-2">Copy password</button>}
+                  {createdCreds.password && <button type="button" onClick={() => navigator.clipboard?.writeText(createdCreds.password)} className="mt-2 font-semibold text-[#263746] underline underline-offset-2">Copy password</button>}
                 </div>
               </div>
             </div>
@@ -254,7 +254,7 @@ export default function DirectoryView() {
                     <td className="px-3 py-2.5">
                       {visiblePasswords[s.id] ? (
                         <span className="inline-flex items-center gap-2">
-                          <span className="font-mono-tech font-semibold text-emerald-800">{visiblePasswords[s.id]}</span>
+                          <span className="font-mono-tech font-semibold text-[#263746]">{visiblePasswords[s.id]}</span>
                           <button type="button" onClick={() => navigator.clipboard?.writeText(visiblePasswords[s.id])} className="text-[#1D4E89] underline underline-offset-2">Copy</button>
                         </span>
                       ) : <span className="text-[#8A8F95]">Not available — password was shown only once</span>}
@@ -319,7 +319,7 @@ export default function DirectoryView() {
                           <div className="space-y-0.5">
                             <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
                               r.decision === 'RETAIN & REWARD'
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                ? 'bg-[#E8EEF3] text-[#263746] border-[#C8D5E0]'
                                 : r.decision === 'CONSIDER REPLACING'
                                 ? 'bg-red-50 text-red-800 border-red-200'
                                 : 'bg-amber-50 text-amber-800 border-amber-200'
@@ -375,7 +375,7 @@ export default function DirectoryView() {
                     <td className="px-4 py-2.5">
                       <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
                         r.decision === 'RETAIN & REWARD'
-                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          ? 'bg-[#E8EEF3] text-[#263746] border-[#C8D5E0]'
                           : r.decision === 'CONSIDER REPLACING'
                           ? 'bg-red-50 text-red-800 border-red-200'
                           : 'bg-amber-50 text-amber-800 border-amber-200'
