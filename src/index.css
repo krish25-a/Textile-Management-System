@@ -582,3 +582,17 @@
   .aether-app:after { animation:none; }
   .aether-app .card-3d,.aether-app .vastra-sidebar nav button { transition:none!important; }
 }
+
+
+/* Aether Loom login and supervisor surface */
+.vastra-login {
+ background:radial-gradient(ellipse at 78% 8%,rgba(167,56,105,.28),transparent 38%),radial-gradient(ellipse at 12% 78%,rgba(90,46,112,.2),transparent 40%),#100b13!important;
+}
+.vastra-login .vastra-login-card { background:#211624!important;border-color:rgba(239,107,154,.24)!important;color:#fff!important; }
+.vastra-login .vastra-login-brand { background:linear-gradient(115deg,#170e19,#39203a 70%,#592640)!important; }
+.vastra-login .vastra-brand-mark { background:linear-gradient(145deg,#f17ba2,#8d315f)!important; }
+.vastra-login .vastra-role-tab { color:#c8adbc!important; }
+.vastra-login .vastra-role-tab.active { background:#a63d6a!important;color:#fff!important; }
+.vastra-login .vastra-login-input-wrap { background:#170f1b!important;border-color:#57364b!important;color:#d69ab2!important; }
+.vastra-login .vastra-login-input-wrap input { color:#fff!important; }
+.vastra-login .vastra-login-submit { background:linear-gradient(105deg,#a63d6a,#d65d83)!important; }
