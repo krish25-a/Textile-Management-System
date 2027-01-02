@@ -680,3 +680,39 @@
   .aether-scene-layer { opacity:.58; }
   .loomscape-app .card-3d:hover { transform:translateY(-2px)!important; }
 }
+
+
+/* Readability and stable spatial-factory presentation for the Aether preview */
+.vastra-app .card-3d [class*="bg-[#F7F6F2]"],
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"],
+.vastra-app .card-3d [class*="bg-[#F4F3EF]"] {
+  color:#18212a!important;
+  background:#f7f6f2!important;
+  border-color:#dedbd2!important;
+}
+.vastra-app .card-3d [class*="bg-[#F7F6F2]"] *,
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] *,
+.vastra-app .card-3d [class*="bg-[#F4F3EF]"] * {
+  color:#18212a!important;
+}
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-emerald-50,
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-amber-50,
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-red-50,
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-blue-50 { color:inherit!important; }
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-emerald-50 { color:#166534!important; }
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-amber-50 { color:#92400e!important; }
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-red-50 { color:#991b1b!important; }
+.vastra-app .card-3d [class*="bg-[#FAF9F6]"] .bg-blue-50 { color:#1e40af!important; }
+.vastra-app .card-3d .text-\\[\\#6B7076\\] { color:#626b75!important; }
+.vastra-app .card-3d .text-\\[\\#454A50\\] { color:#414b55!important; }
+.vastra-app .card-3d .text-\\[\\#1D4E89\\] { color:#1d4e89!important; }
+.vastra-app .card-3d :is(h1,h2,h3,h4,strong,th) { color:#18212a!important; }
+.vastra-app .card-3d :is(p,td,label) { color:#414b55!important; }
+.vastra-app .card-3d table thead { color:#46515b!important; }
+/* Keep the isometric loom twin static and user-controlled; no ambient drift/float. */
+.vastra-app .iso-stage,.vastra-app .iso-machine,.vastra-app .iso-machine-selected {
+  animation:none!important;
+}
+.vastra-app .iso-machine:hover { transform:translateZ(14px)!important; }
+.vastra-app:before,.vastra-app:after { animation:none!important; }
+.aether-scene-layer { display:none!important; }
