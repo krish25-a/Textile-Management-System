@@ -190,9 +190,8 @@ app.post('/api/orders', (req, res) => {
     completedDate: null,
     verdict: check.verdict
   };
-  if (db.rawMaterials[0]) {
-    db.rawMaterials[0].assignedKg += check.requiredKg;
-  }
+  // Material reservation is recalculated from the order ledger by textileStorage.
+  // Do not increment a stock lot here; doing so double-counts reservations on refresh.
   db.orders.unshift(order);
   db.tasks.unshift({
     id: `Task ${db.tasks.length + 1}`,
