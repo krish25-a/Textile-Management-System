@@ -922,3 +922,17 @@
 .aether-app .maintenance-view .maintenance-machine-card [class*="bg-red-50"] * {
   color:inherit!important;
 }
+
+
+/* GLOBAL TYPOGRAPHY VISIBILITY FIX
+   Keep the current Aether theme, backgrounds, layout and 3D animations unchanged.
+   Make all readable UI text bold so labels and values remain visually distinct. */
+.aether-app :where(*) {
+  font-weight:700!important;
+}
+.aether-app :where(input,textarea,select,option,button) {
+  font-weight:700!important;
+}
+.aether-app :where(svg) {
+  font-weight:inherit;
+}
