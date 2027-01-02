@@ -596,3 +596,87 @@
 .vastra-login .vastra-login-input-wrap { background:#170f1b!important;border-color:#57364b!important;color:#d69ab2!important; }
 .vastra-login .vastra-login-input-wrap input { color:#fff!important; }
 .vastra-login .vastra-login-submit { background:linear-gradient(105deg,#a63d6a,#d65d83)!important; }
+
+
+/* Aether Motion — actual WebGL environment, camera movement and spatial page transitions */
+.aether-scene-layer {
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  contain:strict;opacity:.92;
+}
+.aether-webgl-canvas { display:block;width:100%;height:100%;pointer-events:none; }
+.loomscape-app,.loomscape-supervisor,.vastra-login {
+  position:relative;isolation:isolate;
+  background:linear-gradient(145deg,rgba(9,16,25,.88),rgba(17,23,36,.76) 55%,rgba(12,16,27,.88))!important;
+}
+.loomscape-app > :not(.aether-scene-layer),
+.loomscape-supervisor > :not(.aether-scene-layer),
+.vastra-login > :not(.aether-scene-layer) { position:relative;z-index:1; }
+.loomscape-app .vastra-topbar { background:rgba(12,24,36,.82)!important; }
+.loomscape-app .vastra-sidebar { background:rgba(8,17,26,.94)!important; }
+.loomscape-app main { perspective:1400px;transform-style:preserve-3d; }
+.loomscape-app main > div.block {
+  transform-origin:50% 20%;
+  animation:loomSpatialEnter .72s cubic-bezier(.16,.8,.2,1) both;
+}
+@keyframes loomSpatialEnter {
+  0% { opacity:0;transform:perspective(1400px) translate3d(0,48px,-110px) rotateX(7deg) scale(.965);filter:blur(5px); }
+  65% { opacity:1;filter:blur(0); }
+  100% { opacity:1;transform:perspective(1400px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0); }
+}
+.loomscape-app .card-3d {
+  transform-style:preserve-3d;backface-visibility:hidden;
+  transition:transform .42s cubic-bezier(.18,.75,.2,1),box-shadow .42s ease,border-color .3s ease!important;
+}
+.loomscape-app .card-3d:hover {
+  transform:perspective(1000px) translate3d(0,-7px,18px) rotateX(1.8deg) rotateY(-1deg)!important;
+  box-shadow:0 25px 52px rgba(0,0,0,.28),0 0 28px rgba(88,203,198,.08)!important;
+}
+.loomscape-app .vastra-sidebar nav button { transform-style:preserve-3d; }
+.loomscape-app .vastra-sidebar nav button:hover {
+  transform:perspective(500px) translate3d(6px,0,8px) rotateY(-4deg)!important;
+}
+.loomscape-app .iso-viewport {
+  perspective:1100px;perspective-origin:50% 42%;
+  background:radial-gradient(ellipse at 50% 40%,rgba(61,42,73,.78),rgba(9,17,27,.9) 72%)!important;
+}
+.loomscape-app .iso-stage {
+  animation:loomStageDrift 10s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+@keyframes loomStageDrift {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -8px; }
+}
+.loomscape-app .iso-machine {
+  animation:loomMachineHover 5.5s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+.loomscape-app .iso-machine:nth-child(2n) { animation-delay:-1.8s; }
+.loomscape-app .iso-machine:nth-child(3n) { animation-delay:-3.1s; }
+@keyframes loomMachineHover {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -4px; }
+}
+.loomscape-app .iso-machine:hover {
+  transform:translateZ(28px) rotateZ(-1deg)!important;
+  filter:drop-shadow(0 0 22px rgba(96,224,215,.38));
+}
+.loomscape-app .iso-machine-selected { animation:loomSelectedPulse 2.2s ease-in-out infinite; }
+@keyframes loomSelectedPulse {
+  0%,100% { filter:drop-shadow(0 0 7px rgba(96,224,215,.18)); }
+  50% { filter:drop-shadow(0 0 21px rgba(96,224,215,.52)); }
+}
+.loomscape-app .shuttle-beam:after { animation-duration:1.35s; }
+.loomscape-supervisor header,.loomscape-supervisor main { position:relative;z-index:1; }
+.loomscape-supervisor .card-3d {
+  transform-style:preserve-3d;transition:transform .4s ease,box-shadow .4s ease!important;
+}
+.loomscape-supervisor .card-3d:hover { transform:perspective(900px) translateY(-5px) rotateX(1deg) rotateY(-1deg)!important; }
+@media (prefers-reduced-motion:reduce) {
+  .loomscape-app main > div.block,.loomscape-app .iso-stage,.loomscape-app .iso-machine,.loomscape-app .iso-machine-selected { animation:none!important; }
+  .loomscape-app .card-3d,.loomscape-app .vastra-sidebar nav button { transition:none!important; }
+}
+@media (max-width:700px) {
+  .aether-scene-layer { opacity:.58; }
+  .loomscape-app .card-3d:hover { transform:translateY(-2px)!important; }
+}
