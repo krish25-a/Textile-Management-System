@@ -84,7 +84,7 @@ export default function RawMaterialView() {
       </form>
 
       {priceCheck && (
-        <div className={`p-3.5 rounded-lg border text-xs flex items-start gap-2.5 ${
+        <div className={`raw-price-advice p-4 rounded-lg border text-sm flex items-start gap-3 ${
           priceCheck.verdict === 'DO NOT PURCHASE'
             ? 'bg-red-50 border-red-200 text-red-900'
             : priceCheck.verdict === 'NEGOTIATE'
@@ -93,8 +93,8 @@ export default function RawMaterialView() {
         }`}>
           {priceCheck.verdict === 'APPROVE' ? <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> : <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />}
           <div>
-            <div className="font-bold">Live AI Purchase Advice: {priceCheck.verdict}</div>
-            <div>{priceCheck.message}</div>
+            <div className="raw-price-advice-title text-sm font-extrabold tracking-wide">AI PURCHASE PRICE ANALYSIS · {priceCheck.verdict}</div>
+            <p className="raw-price-advice-message mt-1.5 text-sm leading-relaxed font-medium">{priceCheck.message}</p>
           </div>
         </div>
       )}
