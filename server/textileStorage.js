@@ -10,7 +10,7 @@ try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch { /* read-only host *
 
 function createSeedData() {
   return {
-    demoDataRevision: 2,
+    demoDataRevision: 3,
     owner: { id: 'owner', name: 'Factory Owner', email: 'owner@vastra.local', password: 'owner123', role: 'owner' },
     supervisors: [
       { id: 'sup-1', name: 'Rajesh Sharma', email: 'rajesh@vastra.local', password: 'sup123', shift: 'Day', phone: '+91 98250 11201', active: true, createdAt: '2026-12-01' },
@@ -39,16 +39,24 @@ function createSeedData() {
       { id: 'RM-4', name: 'Combed Cotton Yarn 40s', date: '2026-12-27', boughtKg: 4500, assignedKg: 1408, costPerKg: 275, supplier: 'Sutlej Textiles' }
     ],
     orders: [
-      { id: 'Order 1', buyer: 'Arvind Retail', fabric: 'Cotton Poplin', meters: 7000, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-08', materialId: 'RM-1', requiredKg: 1625, status: 'completed', completedDate: '2026-12-28', verdict: 'ACCEPT' },
-      { id: 'Order 2', buyer: 'Shahi Exports', fabric: 'Oxford Shirting', meters: 6500, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-10', materialId: 'RM-2', requiredKg: 1509, status: 'completed', completedDate: '2026-12-30', verdict: 'ACCEPT' },
-      { id: 'Order 3', buyer: 'Raymond Workwear', fabric: 'Twill Canvas', meters: 6000, gsm: 160, width: 58, pricePerMeter: 100, deadline: '2027-01-12', materialId: 'RM-3', requiredKg: 1485, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
-      { id: 'Order 4', buyer: 'Surat Textile House', fabric: 'Cotton Satin', meters: 6500, gsm: 140, width: 58, pricePerMeter: 92, deadline: '2027-01-15', materialId: 'RM-4', requiredKg: 1408, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' }
+      { id: 'Order 1', buyer: 'Arvind Retail', fabric: 'Cotton Poplin', meters: 3500, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-08', materialId: 'RM-1', requiredKg: 811, status: 'completed', completedDate: '2026-12-28', verdict: 'ACCEPT' },
+      { id: 'Order 2', buyer: 'Shahi Exports', fabric: 'Oxford Shirting', meters: 3500, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-10', materialId: 'RM-2', requiredKg: 811, status: 'completed', completedDate: '2026-12-30', verdict: 'ACCEPT' },
+      { id: 'Order 3', buyer: 'Raymond Workwear', fabric: 'Twill Canvas', meters: 3500, gsm: 160, width: 58, pricePerMeter: 100, deadline: '2027-01-12', materialId: 'RM-3', requiredKg: 866, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 4', buyer: 'Surat Textile House', fabric: 'Cotton Satin', meters: 3500, gsm: 140, width: 58, pricePerMeter: 100, deadline: '2027-01-15', materialId: 'RM-4', requiredKg: 757, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 5', buyer: 'K P Textiles', fabric: 'Cotton Drill', meters: 3250, gsm: 150, width: 58, pricePerMeter: 100, deadline: '2027-01-18', materialId: 'RM-1', requiredKg: 753, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 6', buyer: 'Arihant Fabrics', fabric: 'Poplin Shirting', meters: 3250, gsm: 145, width: 58, pricePerMeter: 100, deadline: '2027-01-20', materialId: 'RM-2', requiredKg: 728, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 7', buyer: 'Shreeji Exports', fabric: 'Cotton Twill', meters: 3000, gsm: 155, width: 58, pricePerMeter: 100, deadline: '2027-01-22', materialId: 'RM-3', requiredKg: 722, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' },
+      { id: 'Order 8', buyer: 'Narmada Textiles', fabric: 'Plain Weave Cotton', meters: 3000, gsm: 145, width: 58, pricePerMeter: 100, deadline: '2027-01-25', materialId: 'RM-4', requiredKg: 672, status: 'in-progress', completedDate: null, verdict: 'ACCEPT' }
     ],
     tasks: [
-      { id: 'Task 1', orderId: 'Order 1', title: 'Arvind Retail — Cotton Poplin', machineId: 'Loom 1', targetMeters: 7000, completedMeters: 7000, status: 'ended', startedAt: '2026-12-18', endedAt: '2026-12-28' },
-      { id: 'Task 2', orderId: 'Order 2', title: 'Shahi Exports — Oxford Shirting', machineId: 'Loom 2', targetMeters: 6500, completedMeters: 6500, status: 'ended', startedAt: '2026-12-22', endedAt: '2026-12-30' },
-      { id: 'Task 3', orderId: 'Order 3', title: 'Raymond Workwear — Twill Canvas', machineId: 'Loom 3', targetMeters: 6000, completedMeters: 3850, status: 'active', startedAt: '2026-12-26', endedAt: null },
-      { id: 'Task 4', orderId: 'Order 4', title: 'Surat Textile House — Cotton Satin', machineId: 'Loom 5', targetMeters: 6500, completedMeters: 2900, status: 'active', startedAt: '2026-12-28', endedAt: null }
+      { id: 'Task 1', orderId: 'Order 1', title: 'Arvind Retail — Cotton Poplin', machineId: 'Loom 1', targetMeters: 3500, completedMeters: 3500, status: 'ended', startedAt: '2026-12-18', endedAt: '2026-12-28' },
+      { id: 'Task 2', orderId: 'Order 2', title: 'Shahi Exports — Oxford Shirting', machineId: 'Loom 2', targetMeters: 3500, completedMeters: 3500, status: 'ended', startedAt: '2026-12-22', endedAt: '2026-12-30' },
+      { id: 'Task 3', orderId: 'Order 3', title: 'Raymond Workwear — Twill Canvas', machineId: 'Loom 3', targetMeters: 3500, completedMeters: 2100, status: 'active', startedAt: '2026-12-26', endedAt: null },
+      { id: 'Task 4', orderId: 'Order 4', title: 'Surat Textile House — Cotton Satin', machineId: 'Loom 4', targetMeters: 3500, completedMeters: 1650, status: 'active', startedAt: '2026-12-28', endedAt: null },
+      { id: 'Task 5', orderId: 'Order 5', title: 'K P Textiles — Cotton Drill', machineId: 'Loom 5', targetMeters: 3250, completedMeters: 0, status: 'pending', startedAt: null, endedAt: null },
+      { id: 'Task 6', orderId: 'Order 6', title: 'Arihant Fabrics — Poplin Shirting', machineId: 'Loom 6', targetMeters: 3250, completedMeters: 0, status: 'pending', startedAt: null, endedAt: null },
+      { id: 'Task 7', orderId: 'Order 7', title: 'Shreeji Exports — Cotton Twill', machineId: 'Loom 7', targetMeters: 3000, completedMeters: 0, status: 'pending', startedAt: null, endedAt: null },
+      { id: 'Task 8', orderId: 'Order 8', title: 'Narmada Textiles — Plain Weave Cotton', machineId: 'Loom 8', targetMeters: 3000, completedMeters: 0, status: 'pending', startedAt: null, endedAt: null }
     ],
     pickLogs: [
       { id: 'LOG-101', date: '2026-12-30', shift: 'Day', machineId: 'Loom 1', workerId: 'wrk-1', workerName: 'Ramesh Patel', supervisorName: 'Rajesh Sharma', picks: 184000, downtimeMin: 14, notes: 'Steady production' },
@@ -145,41 +153,24 @@ function reconcileMaterialAssignments(db) {
 }
 
 function migrateDemoData(db) {
-  if (Number(db.demoDataRevision || 0) >= 2) return false;
+  if (Number(db.demoDataRevision || 0) >= 3) return false;
   const seed = createSeedData();
-  const seedIds = (items) => new Set(items.map((item) => item.id));
-  const seededOrderIds = new Set(['Order 1', 'Order 2', 'Order 3']);
-  const seededTaskIds = new Set(['Task 1', 'Task 2', 'Task 3']);
+  const seededIds = (prefix, count) => new Set(Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`));
+  const seededOrderIds = seededIds('Order ', 12);
+  const seededTaskIds = seededIds('Task ', 12);
+  const seededMachineIds = new Set(Array.from({ length: 12 }, (_, i) => `Loom ${i + 1}`));
+  const seededWorkerIds = new Set(Array.from({ length: 6 }, (_, i) => `wrk-${i + 1}`));
+  const seededMaterialIds = new Set(Array.from({ length: 4 }, (_, i) => `RM-${i + 1}`));
   const seededLogIds = new Set(Array.from({ length: 9 }, (_, i) => `LOG-${101 + i}`));
-  const seededMaterialIds = new Set(['RM-1', 'RM-2', 'RM-3']);
-  const seededMachineIds = new Set(seed.machines.map((m) => m.id));
-  const seededWorkerIds = new Set(['wrk-1', 'wrk-2', 'wrk-3', 'wrk-4', 'wrk-5', 'wrk-6']);
 
-  db.workers = [
-    ...seed.workers,
-    ...(db.workers || []).filter((w) => !seededWorkerIds.has(w.id))
-  ];
-  db.machines = [
-    ...seed.machines,
-    ...(db.machines || []).filter((m) => !seededMachineIds.has(m.id))
-  ];
-  db.rawMaterials = [
-    ...seed.rawMaterials,
-    ...(db.rawMaterials || []).filter((m) => !seededMaterialIds.has(m.id) && m.id !== 'RM-4')
-  ];
-  db.orders = [
-    ...seed.orders,
-    ...(db.orders || []).filter((o) => !seededOrderIds.has(o.id) && o.id !== 'Order 4')
-  ];
-  db.tasks = [
-    ...seed.tasks,
-    ...(db.tasks || []).filter((t) => !seededTaskIds.has(t.id) && t.id !== 'Task 4')
-  ];
-  db.pickLogs = [
-    ...seed.pickLogs,
-    ...(db.pickLogs || []).filter((log) => !seededLogIds.has(log.id))
-  ];
-  db.demoDataRevision = 2;
+  // Replace only the original demo records; keep records created by the owner.
+  db.workers = [...seed.workers, ...(db.workers || []).filter((w) => !seededWorkerIds.has(w.id))];
+  db.machines = [...seed.machines, ...(db.machines || []).filter((m) => !seededMachineIds.has(m.id))];
+  db.rawMaterials = [...seed.rawMaterials, ...(db.rawMaterials || []).filter((m) => !seededMaterialIds.has(m.id))];
+  db.orders = [...seed.orders, ...(db.orders || []).filter((o) => !seededOrderIds.has(o.id))];
+  db.tasks = [...seed.tasks, ...(db.tasks || []).filter((t) => !seededTaskIds.has(t.id))];
+  db.pickLogs = [...seed.pickLogs, ...(db.pickLogs || []).filter((log) => !seededLogIds.has(log.id))];
+  db.demoDataRevision = 3;
   return true;
 }
 
