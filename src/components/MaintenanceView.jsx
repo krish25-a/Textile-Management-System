@@ -11,7 +11,7 @@ export default function MaintenanceView() {
       <div className="card-3d p-4 text-xs text-[#454A50] flex items-center gap-2.5">
         <Wrench className="w-4 h-4 text-[#1D4E89] shrink-0" />
         <span>
-          <strong>AI Maintenance Rules:</strong> Flags machines continuously producing below base limit — <strong>180,000 picks (Day shift)</strong> and <strong>190,000 picks (Night shift)</strong>.
+          <strong>AI Maintenance Rules:</strong> Evaluates the latest 10 recorded shifts per machine against — <strong>180,000 picks (Day shift)</strong> and <strong>190,000 picks (Night shift)</strong>.
         </span>
       </div>
 
