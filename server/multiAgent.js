@@ -239,19 +239,22 @@ export function runAgenticCopilot(question, db) {
     const DAY_LIMIT = 180000;
     const NIGHT_LIMIT = 190000;
     const stats = db.machines.map((m) => {
-      const logs = db.pickLogs.filter((l) => l.machineId === m.id);
-      const below = logs.filter((l) => l.picks < (l.shift === 'Night' ? NIGHT_LIMIT : DAY_LIMIT)).length;
-      const avg = logs.length ? Math.round(logs.reduce((s, l) => s + l.picks, 0) / logs.length) : 0;
-      return { name: m.id, value: m.healthScore, below, avg };
+      const logs = db.pickLogs.filter((l) => l.machineId === m.id)
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)))
+        .slice(0, 10);
+      const below = logs.filter((l) => Number(l.picks) < (l.shift === 'Night' ? NIGHT_LIMIT : DAY_LIMIT)).length;
+      const avg = logs.length ? Math.round(logs.reduce((s, l) => s + Number(l.picks || 0), 0) / logs.length) : 0;
+      const downtime = logs.length ? Math.round(logs.reduce((s, l) => s + Number(l.downtimeMin || 0), 0) / logs.length) : 0;
+      const status = below >= 6 || (below >= 4 && downtime >= 40) ? 'Maintenance Required' : below >= 2 || downtime >= 30 ? 'Check Machine' : 'Healthy';
+      return { name: m.id, value: Number(m.healthScore) || 0, below, avg, downtime, status };
     });
-    const flagged = stats.filter((s) => s.below >= 2);
+    const flagged = stats.filter((s) => s.status === 'Maintenance Required');
+    const checks = stats.filter((s) => s.status === 'Check Machine');
     return {
-      queryPlan: ['Scan pickLogs against 180k Day / 190k Night limits', 'Count consecutive low-output shifts', 'Rank machine health scores'],
-      answer: flagged.length
-        ? `${flagged.length} machine(s) require maintenance this week: ${flagged.map((f) => `${f.name} (${f.below} shifts below limit, avg ${f.avg.toLocaleString('en-IN')} picks)`).join(', ')}. Other machines are operating within normal range.`
-        : 'All machines are currently healthy and operating within base pick limits this week.',
+      queryPlan: ['Read each loom’s 10 most recent shift logs', 'Compare Day/Night picks with operating limits', 'Combine below-limit frequency and downtime to classify condition'],
+      answer: stats.length + ' machines assessed from recent shifts: ' + stats.filter((s) => s.status === 'Healthy').length + ' healthy, ' + checks.length + ' need monitoring, and ' + flagged.length + ' require maintenance. ' + (flagged.length ? 'Priority inspection: ' + flagged.map((f) => f.name + ' (' + f.below + '/10 recent shifts below limit, ' + f.downtime + ' min average downtime)').join('; ') + '.' : 'No machine currently meets the maintenance-required threshold.'),
       chartType: 'bar',
-      chartTitle: 'Machine Health Score (%)',
+      chartTitle: 'Recent Machine Health Score (%)',
       chartData: stats.map((s) => ({ name: s.name, value: s.value })),
       highlightMachines: flagged.map((f) => f.name)
     };
