@@ -185,7 +185,7 @@ export default function App() {
           })}
         </div>
 
-        <main className="flex-1 p-5 lg:p-6 max-w-[1440px] w-full mx-auto space-y-5">
+        <main key={tab} className="flex-1 p-5 lg:p-6 max-w-[1440px] w-full mx-auto space-y-5">
           {visitedTabs.has('floor') && (
             <div className={tab === 'floor' ? 'block' : 'hidden'}>
             <div className="space-y-5">
