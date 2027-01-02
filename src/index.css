@@ -431,3 +431,38 @@
  .loomscape-app .iso-viewport { min-height:380px; }
  .loomscape-app .vastra-topbar { padding-left:16px!important;padding-right:16px!important; }
 }
+
+
+/* Explicit high-contrast text tokens for Loomscape data surfaces.
+   Keep the existing 3D Twin and page layout unchanged. */
+.loomscape-app .card-3d .loom-metric-tile {
+  background: linear-gradient(145deg,#203747,#192d3b) !important;
+  border-color: rgba(129,190,198,.24) !important;
+  color: #f2f8fa !important;
+}
+.loomscape-app .card-3d .loom-metric-label {
+  color: #b8cbd3 !important;
+  font-weight: 500;
+}
+.loomscape-app .card-3d .loom-metric-value {
+  color: #f7fbfc !important;
+  font-weight: 700;
+}
+.loomscape-app .card-3d .loom-machine-title {
+  color: #f4fafb !important;
+}
+.loomscape-app .card-3d .loom-machine-subtitle {
+  color: #a9bdc6 !important;
+}
+.loomscape-app .card-3d .loom-machine-recommendation {
+  color: #c4d2d8 !important;
+  border-color: rgba(160,190,200,.2) !important;
+}
+.loomscape-app .card-3d .loom-agent-name,
+.loomscape-app .card-3d .loom-agent-run-name {
+  color: #72e1d7 !important;
+  font-weight: 700 !important;
+}
+.loomscape-app .card-3d .loom-agent-run-status {
+  color: #b9d9e0 !important;
+}
