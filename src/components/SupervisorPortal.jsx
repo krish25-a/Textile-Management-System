@@ -119,7 +119,7 @@ export default function SupervisorPortal({ user }) {
         </form>
 
         {lastAgentRun && (
-          <div className="mt-5 p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
+          <div className="mt-5 p-3.5 rounded-lg bg-[#E8EEF3] border border-[#C8D5E0] text-xs text-[#263746] flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>
               Log saved for <strong>{lastAgentRun.machineId}</strong> ({lastAgentRun.workerName}).
