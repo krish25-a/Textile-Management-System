@@ -89,7 +89,7 @@ export default function OrdersView() {
             <>
               <div className={`order-agent-decision p-4 rounded-lg border flex items-center gap-3 ${
                 check.verdict === 'ACCEPT'
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  ? 'bg-[#E8EEF3] border-[#C8D5E0] text-[#263746]'
                   : check.verdict === 'RISK'
                   ? 'bg-amber-50 border-amber-200 text-amber-900'
                   : 'bg-red-50 border-red-200 text-red-900'
@@ -151,7 +151,7 @@ export default function OrdersView() {
                   <td className="px-4 py-2.5 text-right font-mono-tech">{o.requiredKg} kg</td>
                   <td className="px-4 py-2.5 font-mono-tech">{o.deadline}</td>
                   <td className="px-4 py-2.5">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${o.status === 'completed' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-blue-50 text-blue-800 border border-blue-200'}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${o.status === 'completed' ? 'bg-[#E8EEF3] text-[#263746] border border-[#C8D5E0]' : 'bg-blue-50 text-blue-800 border border-blue-200'}`}>
                       {o.status}
                     </span>
                   </td>
