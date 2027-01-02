@@ -34,7 +34,7 @@ export default function MaintenanceView() {
                   ? 'bg-red-50 text-red-800 border-red-200'
                   : m.maintenanceStatus === 'Check Machine'
                   ? 'bg-amber-50 text-amber-800 border-amber-200'
-                  : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  : 'bg-[#E8EEF3] text-[#263746] border-[#C8D5E0]'
               }`}>
                 {m.maintenanceStatus === 'Healthy' ? <CheckCircle2 className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
                 {m.maintenanceStatus}
