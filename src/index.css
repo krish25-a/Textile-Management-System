@@ -936,3 +936,50 @@
 .aether-app :where(svg) {
   font-weight:inherit;
 }
+
+
+/* FINAL AETHER CONTRAST + PAGE-ENTRY RESTORE
+   Keep the existing burgundy/navy palette and all 3D loom/WebGL effects.
+   Replace remaining near-black foreground text with readable soft-light text. */
+.aether-app :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,em,th,td,caption,dt,dd,li) {
+  color:#e9e5ed;
+}
+.aether-app :where(table thead th) {
+  color:#f5edf4!important;
+  font-weight:800!important;
+}
+.aether-app :where(table tbody td, table tbody th) {
+  color:#e8e1eb!important;
+}
+.aether-app :where([class*="text-[#141619]"],[class*="text-[#18212a]"],[class*="text-[#1D4E89]"],[class*="text-[#454A50]"],[class*="text-[#6B7076]"],[class*="text-gray-900"],[class*="text-gray-800"],[class*="text-slate-900"],[class*="text-slate-800"]) {
+  color:#e9e5ed!important;
+}
+.aether-app :where(input,textarea,select) {
+  color:#f8f3f8!important;
+  caret-color:#f8f3f8;
+}
+.aether-app :where(input::placeholder,textarea::placeholder) {
+  color:#b9aebc!important;
+  opacity:1;
+}
+/* Preserve semantic status colors and the green/amber/red/blue indicators. */
+.aether-app :where([class*="text-emerald-"],[class*="text-green-"],[class*="text-amber-"],[class*="text-yellow-"],[class*="text-red-"],[class*="text-rose-"],[class*="text-blue-"],[class*="text-cyan-"],[class*="text-teal-"]) {
+  color:inherit;
+}
+/* Restore the original upward spatial entrance on each page section. */
+.aether-app main {
+  perspective:1400px;
+  transform-style:preserve-3d;
+}
+.aether-app main > div.block {
+  transform-origin:50% 20%;
+  animation:aetherPageRise .72s cubic-bezier(.16,.8,.2,1) both!important;
+}
+@keyframes aetherPageRise {
+  0% { opacity:0;transform:perspective(1400px) translate3d(0,48px,-110px) rotateX(7deg) scale(.965);filter:blur(5px); }
+  65% { opacity:1;filter:blur(0); }
+  100% { opacity:1;transform:perspective(1400px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .aether-app main > div.block { animation:none!important; }
+}
